@@ -14,7 +14,6 @@ A collection of skills for AI agents such as Claude Code and Codex. Each folder 
 | [product-dev](product-dev/) | Takes a vague request through spec, reference research, prototype, and implementation, with your approval at each phase | "I want a feature like this. Help me work out the spec" |
 | [explain-code-changes](explain-code-changes/) | Explains code changes in chat, showing the actual code with the reasons and test results | "Explain these changes" |
 | [commit](commit/) | Checks the diff and writes a short, clear commit message | "Commit this" |
-| [writing-rules](writing-rules/) | Writes specs, development guides, and app copy to match current behavior and the reader | "Update the spec to match how it works now" |
 
 See `SKILL.md` in each folder for the steps and requirements.
 
