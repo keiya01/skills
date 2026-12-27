@@ -16,7 +16,7 @@ A collection of skills for AI agents such as Claude Code and Codex. Each folder 
 
 See `SKILL.md` in each folder for the steps and requirements.
 
-The skills reply in the language you normally use. Some parts are in Japanese only: sokyu's command output and [README](sokyu/README.md), and the fixed headings on explain-implementation pages.
+The skills reply in the language you normally use. sokyu's command output and [README](sokyu/README.md) are in Japanese only.
 
 ## Examples
 
@@ -24,17 +24,17 @@ The skills reply in the language you normally use. Some parts are in Japanese on
 
 From a single photo, it exports a web banner, an Instagram post, and a story, each with a layout that suits its size.
 
-![A croissant photo with a Japanese headline, as a web banner, an Instagram post, and a story](.github/assets/sokyu-bakery.jpg)
+![A croissant photo with the headline "Freshly Baked Croissants", as a web banner, an Instagram post, and a story](.github/assets/sokyu-bakery-en.jpg)
 
 It can also cut a product out of a photo and place it on colored shapes.
 
-![Cut-out headphones with a Japanese product launch headline, in three sizes](.github/assets/sokyu-headphone.jpg)
+![Cut-out headphones with the headline "Sorane is here.", in three sizes](.github/assets/sokyu-headphone-en.jpg)
 
 It makes videos too, with motion and sound effects for text and products. Click an image to open the original video.
 
 | Photo slideshow | Cut-out product (with sound) | App promo, recorded automatically (with sound) |
 |:---:|:---:|:---:|
-| [![A bakery video that moves through several photos](.github/assets/sokyu-bakery-video.gif)](.github/assets/sokyu-bakery-video.mp4) | [![Headphones spin into view and the headline appears one character at a time](.github/assets/sokyu-headphone-video.gif)](.github/assets/sokyu-headphone-video.mp4) | [![A booking is made in an app shown inside a phone frame](.github/assets/sokyu-app-video.gif)](.github/assets/sokyu-app-video.mp4) |
+| [![A bakery video that moves through several photos](.github/assets/sokyu-bakery-video-en.gif)](.github/assets/sokyu-bakery-video-en.mp4) | [![Headphones spin into view and the headline appears one character at a time](.github/assets/sokyu-headphone-video-en.gif)](.github/assets/sokyu-headphone-video-en.mp4) | [![A booking is made in an app shown inside a phone frame](.github/assets/sokyu-app-video-en.gif)](.github/assets/sokyu-app-video-en.mp4) |
 
 The shops, products, and app in these examples are fictional.
 
@@ -42,7 +42,7 @@ The shops, products, and app in these examples are fictional.
 
 It brings the processing flow, the ideas behind the code, and the code itself together on one page, with figures and a table of contents. This is part of a page explaining sokyu's video feature.
 
-![A flow diagram and its results on the left, and an explanation with code on the right](.github/assets/explain-implementation.png)
+![A flow diagram and its results on the left, and an explanation with code on the right](.github/assets/explain-implementation-en.png)
 
 ### external-skill-import
 
