@@ -1,6 +1,6 @@
 # skills
 
-English | [日本語](README.ja.md)
+English | [日本語](README_JA.md)
 
 A collection of skills for AI agents such as Claude Code and Codex. Each folder is one skill, so you can pick only the ones you need.
 
