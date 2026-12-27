@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>〇〇の実装</title>
+</head>
+<body>
+<div class="shell">
+<x-toc />
+<main>
+
+<header id="top">
+<h1>〇〇の実装</h1>
+<p>何をするものかを2文で。</p>
+</header>
+
+<x-section id="first" title="先に見てほしい点">
+<ul>
+<li><a href="#f1-review">いちばん判断してほしいこと</a></li>
+</ul>
+<h3 id="checked">確かめたことと、まだのこと</h3>
+<ul><li>実行したテストと結果</li></ul>
+</x-section>
+
+<x-section id="whole" title="全体像">
+<h3 id="flow">入力から出力まで</h3>
+<x-flow>
+  <x-step title="1 読む" files="src/a.js" out="渡すデータ" href="#f1">この段階ですること</x-step>
+</x-flow>
+<h3 id="files">ファイル構成</h3>
+<x-files>
+# src/ | 本体のコード
+src/a.js | 役割を1文で | 1
+</x-files>
+</x-section>
+
+<x-feature title="機能の名前">
+<x-lede>何ができる機能かを1文で。</x-lede>
+
+<x-why>
+<p>困りごとや要望と、その出どころ。</p>
+</x-why>
+
+<x-what>
+<x-text title="使い方" lang="sh">
+command --option
+</x-text>
+</x-what>
+
+<x-how files="src/a.js">
+<x-idea><p>コードを見る前に知っておくとよい考え方。</p></x-idea>
+<x-part title="最初にすること">
+<p>何をしているか、なぜこの書き方か。</p>
+<x-code file="src/a.js" find="^export function a" lines="8" />
+</x-part>
+</x-how>
+
+<x-test>
+<ul><li>守っている性質と、守れていない範囲</li></ul>
+</x-test>
+
+<x-review>
+<ul><li><b>判断してほしいこと</b>。理由と影響。</li></ul>
+</x-review>
+</x-feature>
+
+<x-section id="all" title="全ソース">
+<x-source files="src/*.js" />
+</x-section>
+
+<footer>いつの、どの版のコードをもとにしたか。</footer>
+</main>
+</div>
+</body>
+</html>

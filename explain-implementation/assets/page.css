@@ -1,0 +1,154 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #0b1f18); --ink: light-dark(#14231d, #eaf1ec); --soft: light-dark(#53635b, #a9bbb1);
+  --line: light-dark(#d3dcd6, #2a4539); --plane: light-dark(#eef3ef, #12291f); --accent: light-dark(#b4431f, #ff9d73);
+  --head: #10372a; --mark: #ffd061; --code: #0b241b; --code-head: #1b4636;
+  --font: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, "Hiragino Sans", "Noto Sans CJK JP", monospace;
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-padding-top: 20px }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 500 16px/1.8 var(--font); overflow-x: clip }
+h1, h2, h3, h4 { font-weight: 900; line-height: 1.35; margin: 0; text-wrap: balance }
+h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.15; margin-bottom: 18px }
+h2 { font-size: clamp(26px, 3.2vw, 36px) }
+h3 { font-size: 22px; margin: 44px 0 12px }
+p { margin: 0 0 14px; max-width: 44em }
+p, li, figcaption { text-wrap: pretty }
+a { color: var(--accent) }
+b { font-weight: 900 }
+ul { margin: 0 0 14px; padding-left: 1.2em }
+li { margin: 4px 0 }
+code { font: .88em/1.5 var(--mono); overflow-wrap: anywhere }
+:not(pre) > code { background: var(--plane); padding: .1em .35em; border-radius: 3px }
+img { display: block; max-width: 100%; height: auto }
+figure { margin: 20px 0 0 }
+figcaption { font-size: 14px; color: var(--soft); margin-top: 8px; line-height: 1.6; max-width: 60em }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px }
+
+/* ページの骨組みと目次 */
+.shell { display: grid; grid-template-columns: 272px minmax(0, 1080px); gap: clamp(28px, 4vw, 64px); max-width: 1500px; margin: auto; padding: 0 clamp(16px, 3vw, 40px) }
+.side { border-right: 1px solid var(--line) }
+.toc { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: 28px 18px 28px 0; font-size: 15px; line-height: 1.5 }
+.toc summary { display: none }
+.toc a { display: block; padding: 6px 10px; color: var(--ink); text-decoration: none }
+.toc a:hover { color: var(--accent) }
+.toc a.on { background: var(--head); color: #fff }
+.toc .group { display: block; font-weight: 900; font-size: 13px; color: var(--soft); padding: 6px 10px; margin-top: 14px }
+.toc .sub { display: none; padding: 2px 0 6px 18px }
+.toc .sub a { font-size: 14px; padding: 4px 8px }
+.toc .sub.show { display: block }
+main { padding: clamp(28px, 4vw, 56px) 0 60px }
+main > section { padding-top: clamp(56px, 7vw, 92px) }
+main > section > h2 { padding-bottom: 12px; border-bottom: 3px solid var(--ink); margin-bottom: 20px }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start }
+.columns > figure, .columns > .src, .columns > div > .src:first-child { margin-top: 0 }
+footer { border-top: 1px solid var(--line); margin-top: 70px; padding-top: 20px; font-size: 14px; color: var(--soft) }
+
+/* 機能: x-feature */
+.feature > header { background: var(--head); color: #f3f7f4; padding: 22px 26px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 20px }
+.feature .no { font-weight: 900; font-size: 50px; line-height: 1.1; color: var(--mark); grid-row: 1 / 3 }
+.feature h2 { font-size: 28px; margin: 0 0 6px }
+.feature > header p { margin: 0; color: #d5e3db }
+.feature > header code { background: #1f4c3b }
+.feature h3::before { content: ""; display: inline-block; width: 10px; height: 1em; background: var(--accent); margin-right: 12px; vertical-align: -.12em }
+.related { font-size: 15px; margin-bottom: 4px }
+.related a, .related code { margin-right: 6px }
+.how { counter-reset: part }
+.part h4 { counter-increment: part; font-size: 17px; line-height: 1.5; margin: 30px 0 4px }
+.part h4::before { content: counter(part) ". " }
+.part > p { margin-bottom: 0 }
+.part > * + p { margin-top: 12px }
+.part > h4 + p { margin-top: 0 }
+.idea { background: var(--plane); padding: 16px 20px; margin: 14px 0 }
+.idea > b:first-child { display: block; font-size: 14px; color: var(--soft) }
+.idea p:last-child { margin-bottom: 0 }
+.review { border: 2px solid var(--accent); padding: 16px 22px 8px }
+.review li { margin: 0 0 10px }
+.tag { display: inline-block; font-size: 13px; font-weight: 900; border: 1px solid currentColor; padding: 0 8px; margin-right: 10px }
+
+/* コード: x-code, x-text, x-source */
+.src { margin: 14px 0 0; background: var(--code); color: #e6efe9 }
+.src > a, .src > span { display: block; background: var(--code-head); color: #fff; font: 13px/1.4 var(--mono); padding: 9px 16px; text-decoration: none; overflow-wrap: anywhere }
+.src > a:hover { background: #24594a }
+.src > a::after { content: " 全体で見る"; font-size: 12px; color: #bfe0d0 }
+.src + p { margin-top: 16px }
+pre { margin: 0; padding: 12px 0; font: 13px/1.6 var(--mono); tab-size: 2; white-space: pre; overflow-x: auto; overscroll-behavior-x: contain }
+/* 全行を1つの箱に入れる。行ごとに分けると、右へ送ったときに行番号が消える */
+pre > div { width: max-content; min-width: 100% }
+pre span { display: block; height: 1.6em; padding-right: 16px }
+pre span::before { content: attr(data-n); position: sticky; left: 0; display: inline-block; box-sizing: border-box; width: 5.2em; height: 1.6em; padding-right: 1em; vertical-align: top; text-align: right; background: var(--code); color: #7fa593; user-select: none }
+pre i { font-style: normal }
+pre span:target { background: #2f5a35 }
+.src > span + pre { padding: 12px 16px }
+.src.data { background: var(--mark); color: #10372a }
+.src.data > span { background: #e9b63c; color: #10372a }
+
+/* 図: x-figures */
+.figures { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 10px 14px; align-items: end }
+.figures figcaption { grid-column: 1 / -1 }
+.figures > div { font-size: 14px; line-height: 1.5 }
+.figures > div > span { display: block; margin-top: 6px }
+
+/* 流れ図: x-flow */
+.flow { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 18px 0; padding: 0; gap: 34px }
+.flow li { position: relative; margin: 0; display: flex; flex-direction: column }
+.flow .box { flex: 1; background: var(--head); color: #dbe8e0; text-decoration: none; padding: 14px; font-size: 14px; line-height: 1.6 }
+.flow a.box:hover { background: #1b5542 }
+.flow b { display: block; font-size: 17px; color: #fff; margin-bottom: 4px }
+.flow .box code { background: none; padding: 0; color: var(--mark); margin-right: .5em }
+.flow li:not(:last-child)::after { content: ""; position: absolute; left: calc(100% + 9px); top: 34px; border: 9px solid transparent; border-left: 13px solid var(--accent); border-right: 0 }
+.flow em { font: 700 13px/1.4 var(--mono); color: var(--accent); text-align: right; padding-top: 6px; margin-right: -34px }
+.flow li:last-child em { margin-right: 0 }
+
+/* 表と全ソース */
+table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.6; margin: 16px 0 18px }
+th, td { text-align: left; vertical-align: top; padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line) }
+th { font-weight: 900 }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+.files td:first-child { white-space: nowrap; padding-left: 20px }
+.files .dir td { padding: 26px 16px 9px 0; border-bottom: 2px solid var(--ink) }
+.files .dir b { font-size: 17px }
+.source { border-top: 1px solid var(--line) }
+.source:last-of-type { border-bottom: 1px solid var(--line) }
+summary { cursor: pointer; padding: 12px 0; min-height: 44px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap }
+summary::before { content: "+"; font-weight: 900; color: var(--accent); width: 1em }
+details[open] > summary::before { content: "−" }
+summary span { color: var(--soft); font-size: 15px }
+.functions { columns: 2; column-gap: 40px; list-style: none; padding: 0 0 6px; margin: 0; font-size: 14px; line-height: 1.6 }
+.functions li { break-inside: avoid; margin: 0 0 6px }
+
+@media (max-width: 1000px) {
+  .shell { display: block }
+  .side { border: 0 }
+  .toc { position: static; max-height: none; padding: 0 }
+  .toc summary { display: flex }
+  .functions { columns: 1 }
+}
+@media (max-width: 760px) {
+  .columns { grid-template-columns: minmax(0, 1fr) }
+  .figures { grid-template-columns: repeat(min(var(--cols), 2), minmax(0, 1fr)) }
+  .flow { grid-auto-flow: row; gap: 26px }
+  .flow em { position: absolute; top: 100%; right: 0; margin: 0; padding: 3px 0 0 }
+  .flow li:last-child em { position: static }
+  .flow li:not(:last-child)::after { left: 22px; top: calc(100% + 7px); border: 9px solid transparent; border-top: 13px solid var(--accent); border-bottom: 0 }
+  .feature > header { padding: 18px; gap: 0 14px }
+  .review { padding: 14px 16px 6px }
+  pre { font-size: 12px }
+  thead { display: none }
+  tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line) }
+  td, td.num, .files td:first-child, .files .dir td { display: block; border: 0; padding: 1px 0; text-align: left; white-space: normal }
+  td:first-child { font-weight: 900 }
+  td:empty { display: none }
+  td[data-unit]::after { content: attr(data-unit) }
+  .files .use:not(:empty)::before { content: "機能 " }
+  .files .use a { display: inline-block; padding: 4px 8px }
+}
+@media print {
+  .side { display: none }
+  pre { white-space: pre-wrap }
+  pre > div { width: auto }
+  pre span { height: auto }
+}
