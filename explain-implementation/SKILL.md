@@ -1,6 +1,6 @@
 ---
 name: explain-implementation
-description: Explain a finished implementation as a visual HTML page so the user can review it and catch up. Use for requests such as "実装を説明して", "コードとファイル構成を説明して", or "レビューできるようにまとめて". For one small diff in chat, use explain-code-changes.
+description: Explain a finished implementation as a visual HTML page so the user can review it and catch up. Use for requests such as "実装を説明して", "コードとファイル構成を説明して", or "レビューできるようにまとめて".
 ---
 
 # Explain Implementation

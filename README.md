@@ -12,7 +12,6 @@ A collection of skills for AI agents such as Claude Code and Codex. Each folder 
 | [explain-implementation](explain-implementation/) | Explains a finished implementation as a single HTML page covering the reasons, code, tests, and points to review for each feature | "Explain the implementation so I can review it" |
 | [external-skill-import](external-skill-import/) | Inspects a third-party skill in quarantine and rewrites only the safe, useful ideas as your own skill | "Check that this skill is safe, then import it" |
 | [product-dev](product-dev/) | Takes a vague request through spec, reference research, prototype, and implementation, with your approval at each phase | "I want a feature like this. Help me work out the spec" |
-| [explain-code-changes](explain-code-changes/) | Explains code changes in chat, showing the actual code with the reasons and test results | "Explain these changes" |
 | [commit](commit/) | Checks the diff and writes a short, clear commit message | "Commit this" |
 
 See `SKILL.md` in each folder for the steps and requirements.

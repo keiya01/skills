@@ -12,7 +12,6 @@ Claude Code や Codex などのAIエージェントで使うスキル集です�
 | [explain-implementation](explain-implementation/) | できあがった実装を、機能ごとに理由・コード・テスト・確認してほしい点をまとめた1枚のHTMLで説明する | 「レビューできるように実装を説明して」 |
 | [external-skill-import](external-skill-import/) | 外部のスキルを隔離して検査し、安全に使える考え方だけを自分用のスキルに書き直す | 「このスキルを安全か確かめて取り込んで」 |
 | [product-dev](product-dev/) | あいまいな要望から、仕様の整理、参考探し、試作、実装まで、段階ごとに承認を取りながら進める | 「こんな機能がほしい。仕様から一緒に考えて」 |
-| [explain-code-changes](explain-code-changes/) | コードの変更点を、実際のコードを見せながら、理由やテストの結果と一緒にチャットで説明する | 「今回の変更を説明して」 |
 | [commit](commit/) | 差分を確かめて、短く要点の伝わるコミットメッセージを書く | 「コミットして」 |
 
 手順や必要なものなどの詳細は、各フォルダの `SKILL.md` にあります。sokyu には、人向けの [README](sokyu/README.md) もあります。
