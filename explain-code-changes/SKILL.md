@@ -5,7 +5,7 @@ description: Explain code changes and verification to the user. Show changed cod
 
 # Explain Code Changes
 
-Use Japanese when communicating with people. Check the request and actual diff. If several iterations exist, identify the version the user means. Use the diff, test code, and execution results as evidence.
+Communicate in the language the user normally uses. Check the request and actual diff. If several iterations exist, identify the version the user means. Use the diff, test code, and execution results as evidence.
 
 ## Implementation
 

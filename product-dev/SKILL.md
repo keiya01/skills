@@ -5,7 +5,7 @@ description: Develop a product feature from a vague request through spec clarifi
 
 # Product Development
 
-Use Japanese when communicating with people. The phases below define the shared workflow. Each role follows the shared rules and performs only its own part.
+Communicate in the language the user normally uses. The phases below define the shared workflow. Each role follows the shared rules and performs only its own part.
 
 ## Roles
 

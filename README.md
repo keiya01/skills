@@ -17,7 +17,7 @@ A collection of skills for AI agents such as Claude Code and Codex. Each folder 
 
 See `SKILL.md` in each folder for the steps and requirements.
 
-These skills were made for working in Japanese. Several of them reply in Japanese by default, and sokyu's command output and [README](sokyu/README.md) are in Japanese. To work in another language, tell the agent or edit `SKILL.md`.
+The skills reply in the language you normally use. Some parts are in Japanese only: sokyu's command output and [README](sokyu/README.md), and the fixed headings on explain-implementation pages.
 
 ## Examples
 

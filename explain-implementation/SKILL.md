@@ -5,7 +5,7 @@ description: Explain a finished implementation as a visual HTML page so the user
 
 # Explain Implementation
 
-Write a self-contained HTML page for a person reviewing an implementation you or another agent made. After reading it, they should be able to say why it exists, what each feature does, where its code is, and what to question. Write in Japanese unless asked otherwise.
+Write a self-contained HTML page for a person reviewing an implementation you or another agent made. After reading it, they should be able to say why it exists, what each feature does, where its code is, and what to question. Write in the language the user normally uses unless asked otherwise, and set `lang` on the page's `<html>` to match.
 
 ## 1. Collect evidence
 
