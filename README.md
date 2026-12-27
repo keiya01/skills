@@ -1,54 +1,58 @@
 # skills
 
-Claude Code や Codex などのAIエージェントで使うスキル集です。1フォルダが1スキルで、必要なものだけ選んで使えます。
+English | [日本語](README.ja.md)
 
-## スキル一覧
+A collection of skills for AI agents such as Claude Code and Codex. Each folder is one skill, so you can pick only the ones you need.
 
-| スキル | できること | 頼み方の例 |
+## Skills
+
+| Skill | What it does | Example request |
 |---|---|---|
-| [sokyu](sokyu/) | 手持ちの写真や動画に見出し・価格・ボタンなどを載せて、バナー、Instagram用の画像、動画を作る | 「この写真でセール告知のバナーを作って」 |
-| [explain-implementation](explain-implementation/) | できあがった実装を、機能ごとに理由・コード・テスト・確認してほしい点をまとめた1枚のHTMLで説明する | 「レビューできるように実装を説明して」 |
-| [external-skill-import](external-skill-import/) | 外部のスキルを隔離して検査し、安全に使える考え方だけを自分用のスキルに書き直す | 「このスキルを安全か確かめて取り込んで」 |
-| [product-dev](product-dev/) | あいまいな要望から、仕様の整理、参考探し、試作、実装まで、段階ごとに承認を取りながら進める | 「こんな機能がほしい。仕様から一緒に考えて」 |
-| [explain-code-changes](explain-code-changes/) | コードの変更点を、実際のコードを見せながら、理由やテストの結果と一緒にチャットで説明する | 「今回の変更を説明して」 |
-| [commit](commit/) | 差分を確かめて、短く要点の伝わるコミットメッセージを書く | 「コミットして」 |
-| [writing-rules](writing-rules/) | 仕様書、開発ガイド、アプリの文言などを、今の動作と読み手に合わせて書く | 「仕様書を今の動作に合わせて直して」 |
+| [sokyu](sokyu/) | Adds headlines, prices, buttons, and more to your own photos and videos to make banners, Instagram images, and videos | "Make a sale banner from this photo" |
+| [explain-implementation](explain-implementation/) | Explains a finished implementation as a single HTML page covering the reasons, code, tests, and points to review for each feature | "Explain the implementation so I can review it" |
+| [external-skill-import](external-skill-import/) | Inspects a third-party skill in quarantine and rewrites only the safe, useful ideas as your own skill | "Check that this skill is safe, then import it" |
+| [product-dev](product-dev/) | Takes a vague request through spec, reference research, prototype, and implementation, with your approval at each phase | "I want a feature like this. Help me work out the spec" |
+| [explain-code-changes](explain-code-changes/) | Explains code changes in chat, showing the actual code with the reasons and test results | "Explain these changes" |
+| [commit](commit/) | Checks the diff and writes a short, clear commit message | "Commit this" |
+| [writing-rules](writing-rules/) | Writes specs, development guides, and app copy to match current behavior and the reader | "Update the spec to match how it works now" |
 
-手順や必要なものなどの詳細は、各フォルダの `SKILL.md` にあります。sokyu には、人向けの [README](sokyu/README.md) もあります。
+See `SKILL.md` in each folder for the steps and requirements.
 
-## できること
+These skills were made for working in Japanese. Several of them reply in Japanese by default, and sokyu's command output and [README](sokyu/README.md) are in Japanese. To work in another language, tell the agent or edit `SKILL.md`.
+
+## Examples
 
 ### sokyu
 
-手持ちの写真1枚から、Webバナー、Instagramの投稿、ストーリーズを、それぞれに合う配置で書き出します。
+From a single photo, it exports a web banner, an Instagram post, and a story, each with a layout that suits its size.
 
-![クロワッサンの写真に見出しを載せた、Webバナー、Instagram投稿、ストーリーズの3サイズ](.github/assets/sokyu-bakery.jpg)
+![A croissant photo with a Japanese headline, as a web banner, an Instagram post, and a story](.github/assets/sokyu-bakery.jpg)
 
-写真から商品を切り抜いて、色の面の上に置くこともできます。
+It can also cut a product out of a photo and place it on colored shapes.
 
-![切り抜いたヘッドホンに「ソラネ、新発売。」の見出しを合わせた3サイズ](.github/assets/sokyu-headphone.jpg)
+![Cut-out headphones with a Japanese product launch headline, in three sizes](.github/assets/sokyu-headphone.jpg)
 
-文字や商品に動きと効果音を付けた動画も作れます。画像を押すと、元の動画を開けます。
+It makes videos too, with motion and sound effects for text and products. Click an image to open the original video.
 
-| 写真をつないだスライドショー | 切り抜いた商品の動画(効果音つき) | アプリの操作を自動で撮影した紹介動画(効果音つき) |
+| Photo slideshow | Cut-out product (with sound) | App promo, recorded automatically (with sound) |
 |:---:|:---:|:---:|
-| [![写真が順に切り替わるパン屋の動画](.github/assets/sokyu-bakery-video.gif)](.github/assets/sokyu-bakery-video.mp4) | [![ヘッドホンが回りながら現れ、見出しが1文字ずつ出る動画](.github/assets/sokyu-headphone-video.gif)](.github/assets/sokyu-headphone-video.mp4) | [![スマートフォンの枠の中で予約の操作が進む動画](.github/assets/sokyu-app-video.gif)](.github/assets/sokyu-app-video.mp4) |
+| [![A bakery video that moves through several photos](.github/assets/sokyu-bakery-video.gif)](.github/assets/sokyu-bakery-video.mp4) | [![Headphones spin into view and the headline appears one character at a time](.github/assets/sokyu-headphone-video.gif)](.github/assets/sokyu-headphone-video.mp4) | [![A booking is made in an app shown inside a phone frame](.github/assets/sokyu-app-video.gif)](.github/assets/sokyu-app-video.mp4) |
 
-見本の店名、商品名、アプリは架空のものです。
+The shops, products, and app in these examples are fictional.
 
 ### explain-implementation
 
-処理の流れ、考え方、実際のコードを、図や目次の付いた1つのページにまとめます。次は、sokyu の動画機能を説明したページの一部です。
+It brings the processing flow, the ideas behind the code, and the code itself together on one page, with figures and a table of contents. This is part of a page explaining sokyu's video feature.
 
-![左は処理の流れの図と実行結果、右は考え方とコードの説明が並ぶページ](.github/assets/explain-implementation.png)
+![A flow diagram and its results on the left, and an explanation with code on the right](.github/assets/explain-implementation.png)
 
 ### external-skill-import
 
-外部のスキルを、読み込む前に検査します。問題が見つかったときや、検査が最後まで終わらなかったときは、取り込みを止めます。
+It inspects a third-party skill before the agent reads it. If the scan finds a problem or does not finish, the import stops.
 
-## 使い方
+## Usage
 
-リポジトリを取得し、使いたいスキルのフォルダを、エージェントのスキル置き場にリンクします。次は、Claude Code で sokyu を使う例です。
+Clone the repository and link the skills you want into your agent's skills folder. This example sets up sokyu for Claude Code.
 
 ```sh
 git clone https://github.com/keiya01/skills.git
@@ -57,22 +61,22 @@ mkdir -p ~/.claude/skills
 ln -s "$PWD/sokyu" ~/.claude/skills/sokyu
 ```
 
-ほかのエージェントでは、`~/.claude/skills` をそのエージェントのスキル置き場に読み替えてください。
+For other agents, replace `~/.claude/skills` with that agent's skills folder.
 
-スキルによっては、別のソフトも必要です。
+Some skills need other software:
 
-- **sokyu**: Node.js 20以上。動画を作るときは ffmpeg
-- **explain-implementation**: Node.js 20以上
-- **external-skill-import**: Python 3 と、検査ツールの [SkillSpector](https://github.com/NVIDIA/SkillSpector)
+- **sokyu**: Node.js 20 or later, and ffmpeg for videos
+- **explain-implementation**: Node.js 20 or later
+- **external-skill-import**: Python 3 and the [SkillSpector](https://github.com/NVIDIA/SkillSpector) scanner
 
-## ライセンス
+## License
 
-[MIT License](LICENSE) です。ただし、sokyu に同梱している次の素材には、それぞれのライセンスが適用されます。
+[MIT License](LICENSE), except for these materials bundled with sokyu, which have their own licenses:
 
-- フォント(`sokyu/fonts/`): SIL Open Font License 1.1。ライセンス文は同じフォルダの `OFL-*.txt` にあります
-- 効果音(`sokyu/sounds/`): Kenney の素材、CC0。詳しくは [LICENSE.txt](sokyu/sounds/LICENSE.txt) にあります
+- Fonts (`sokyu/fonts/`): SIL Open Font License 1.1. The license texts are in the `OFL-*.txt` files in the same folder
+- Sound effects (`sokyu/sounds/`): by Kenney, CC0. See [LICENSE.txt](sokyu/sounds/LICENSE.txt)
 
-`.github/assets/` の見本画像と動画には、[Unsplash License](https://unsplash.com/license) の写真を加工して使っています。元の写真はMIT Licenseの対象外です。
+The sample images and videos in `.github/assets/` use edited photos under the [Unsplash License](https://unsplash.com/license). The original photos are not covered by the MIT License.
 
-- クロワッサン: [arh Lee](https://unsplash.com/photos/freshly-baked-croissants-on-a-baking-sheet-P3uyZxdjhX8)、[David Thielen](https://unsplash.com/photos/a-close-up-of-a-croissant-on-a-table-njBYgZhR65o)、[Vicky Nguyen](https://unsplash.com/photos/a-piece-of-bread-sitting-on-top-of-a-cork-coaster-AaRR995SYcE)
-- ヘッドホン: [Moment InFocus](https://unsplash.com/photos/blue-wireless-headphones-on-pink-background-kvZ2ROQJAUw)
+- Croissants: [arh Lee](https://unsplash.com/photos/freshly-baked-croissants-on-a-baking-sheet-P3uyZxdjhX8), [David Thielen](https://unsplash.com/photos/a-close-up-of-a-croissant-on-a-table-njBYgZhR65o), [Vicky Nguyen](https://unsplash.com/photos/a-piece-of-bread-sitting-on-top-of-a-cork-coaster-AaRR995SYcE)
+- Headphones: [Moment InFocus](https://unsplash.com/photos/blue-wireless-headphones-on-pink-background-kvZ2ROQJAUw)
