@@ -14,7 +14,12 @@ const { bundledLanguages, bundledLanguagesAlias, codeToTokens } = await import('
 
 const ASSETS = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets');
 const THEME = 'github-dark-default', PLAIN = '#e6edf3';
-const PARTS = [['why', 'なぜ作ったか'], ['what', '何ができるか'], ['how', 'どう作ったか'], ['test', 'どう確かめたか'], ['review', 'レビューで見てほしい所']];
+// 決まった見出しは、ページの <html lang> に合わせる。日本語以外は英語にする
+const LABELS = {
+  ja: { why: 'なぜ作ったか', what: '何ができるか', how: 'どう作ったか', test: 'どう確かめたか', review: 'レビューで見てほしい所', idea: '考え方', related: '関係するファイル', lines: '行', file: 'ファイル', count: '行数', role: '役割', use: '機能', features: '機能ごとの説明', reference: '資料', toc: '目次' },
+  en: { why: 'Why it was made', what: 'What it does', how: 'How it works', test: 'How it was checked', review: 'What to review', idea: 'The idea', related: 'Related files', lines: ' lines', file: 'File', count: 'Lines', role: 'Role', use: 'Feature', features: 'Features', reference: 'Reference', toc: 'Contents' },
+};
+const PARTS = ['why', 'what', 'how', 'test', 'review'];
 
 function fail(message) { console.error(`エラー: ${message}`); process.exit(1); }
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -88,6 +93,7 @@ function expand(patterns) {
 
 // ---------- 部品
 let page = readFileSync(input, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+const label = /<html[^>]*\slang=["']?ja\b/i.test(page) ? LABELS.ja : LABELS.en;
 const base = dirname(resolve(input));
 const sources = [...page.matchAll(/<x-source\s+files="([^"]+)"/g)].flatMap((m) => expand(m[1]));
 const link = (file, label = file) => (sources.includes(file) ? `<a href="#f-${slug(file)}"><code>${esc(label)}</code></a>` : `<code>${esc(label)}</code>`);
@@ -102,7 +108,7 @@ function image(src, alt) {
 }
 function part(name) {
   const feature = top('feature') ?? fail(`x-${name} は x-feature の中に書いてください`);
-  const [, title] = PARTS.find(([k]) => k === name), id = `f${feature.no}-${name}`;
+  const title = label[name], id = `f${feature.no}-${name}`;
   feature.parts.push(name);
   feature.entry.sub.push([id, title]);
   return `<h3 id="${id}">${title}</h3>`;
@@ -120,10 +126,10 @@ const COMPONENTS = {
   lede: [[], () => '<p>', () => '</p></header>'],
   why: [[], () => part('why'), () => ''],
   what: [[], () => part('what'), () => ''],
-  how: [['files'], (a) => `${part('how')}<div class="how"><p class="related">関係するファイル: ${a.files.split(/\s+/).map((f) => link(f)).join(' ')}</p>`, () => '</div>'],
+  how: [['files'], (a) => `${part('how')}<div class="how"><p class="related">${label.related}: ${a.files.split(/\s+/).map((f) => link(f)).join(' ')}</p>`, () => '</div>'],
   test: [[], () => part('test'), () => ''],
   review: [[], () => `${part('review')}<div class="review">`, () => '</div>'],
-  idea: [[], () => '<div class="idea"><b>考え方</b>', () => '</div>'],
+  idea: [[], () => `<div class="idea"><b>${label.idea}</b>`, () => '</div>'],
   part: [['title'], (a) => `<div class="part"><h4>${inline(a.title)}</h4>`, () => '</div>'],
   code: [['file', 'find', 'lines'], async (a) => {
     const re = new RegExp(a.find), hit = lines(a.file).flatMap((l, i) => (re.test(l) ? [i] : []));
@@ -141,7 +147,7 @@ const COMPONENTS = {
     s.tag = a.href ? 'a' : 'div'; s.out = a.out;
     return `<li><${s.tag} class="box"${a.href ? ` href="${esc(a.href)}"` : ''}><b>${inline(a.title)}</b>${(a.files ?? '').split(/\s+/).filter(Boolean).map((f) => `<code>${esc(f)}</code>`).join(' ')}`;
   }, (s) => `</${s.tag}><em>${esc(s.out)}</em></li>`],
-  source: [['files'], async (a) => (await Promise.all(expand(a.files).map(async (f) => `<details class="source" id="f-${slug(f)}"><summary><code>${esc(f)}</code><span>${lines(f).length}行</span></summary>${functions(f)}<div class="src">${await numbered(f, 0, lines(f).length, true)}</div></details>`))).join('')],
+  source: [['files'], async (a) => (await Promise.all(expand(a.files).map(async (f) => `<details class="source" id="f-${slug(f)}"><summary><code>${esc(f)}</code><span>${lines(f).length}${label.lines}</span></summary>${functions(f)}<div class="src">${await numbered(f, 0, lines(f).length, true)}</div></details>`))).join('')],
 };
 /** 中身をそのまま受け取る部品 */
 const RAW = {
@@ -156,9 +162,9 @@ const RAW = {
       if (name.startsWith('#')) return `<tr class="dir"><td><b>${esc(name.slice(1).trim())}</b></td><td></td><td colspan="2">${inline(note)}</td></tr>`;
       const isFile = extname(name) && !name.includes('*');
       const refs = use.split(/\s+/).filter(Boolean).map((n) => `<a href="#f${n}">${n}</a>`).join(' ');
-      return `<tr><td>${link(name)}</td><td class="num" data-unit="行">${isFile ? lines(name).length : name.includes('*') ? expand(name).reduce((n, f) => n + lines(f).length, 0) : ''}</td><td>${inline(note)}</td><td class="use">${refs}</td></tr>`;
+      return `<tr><td>${link(name)}</td><td class="num" data-unit="${label.lines}">${isFile ? lines(name).length : name.includes('*') ? expand(name).reduce((n, f) => n + lines(f).length, 0) : ''}</td><td>${inline(note)}</td><td class="use">${refs}</td></tr>`;
     });
-    return `<table class="files"><thead><tr><th>ファイル</th><th class="num">行数</th><th>役割</th><th>機能</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+    return `<table class="files"><thead><tr><th>${label.file}</th><th class="num">${label.count}</th><th>${label.role}</th><th>${label.use}</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
   }],
 };
 function attributes(name, allowed, source) {
@@ -192,12 +198,12 @@ html += page.slice(last);
 // ---------- 確認と仕上げ
 if (stack.length) fail(`x-${stack.at(-1).name} が閉じられていません`);
 if (/<\/?x-/.test(html.replace(/<pre[\s\S]*?<\/pre>/g, ''))) fail(`読み取れない部品があります: ${/<\/?x-[^>]{0,80}/.exec(html.replace(/<pre[\s\S]*?<\/pre>/g, ''))[0]}`);
-for (const f of features) if (f.parts.join() !== PARTS.map(([k]) => k).join()) fail(`「${f.title}」には ${PARTS.map(([k]) => `x-${k}`).join('、')} をこの順で1つずつ書いてください`);
+for (const f of features) if (f.parts.join() !== PARTS.join()) fail(`「${f.title}」には ${PARTS.map((k) => `x-${k}`).join('、')} をこの順で1つずつ書いてください`);
 // 目次: 節、番号付きの機能、残りの節の順
 for (const t of toc) if (!t.feature) t.sub = [...(html.split(`<section id="${t.id}">`)[1]?.split('</section>')[0] ?? '').matchAll(/<h3 id="([^"]+)">(.*?)<\/h3>/g)].map((m) => [m[1], m[2]]);
 const first = toc.findIndex((t) => t.feature), after = toc.findLastIndex((t) => t.feature);
-const nav = toc.map((t, i) => `${i === first ? '<span class="group">機能ごとの説明</span>' : first >= 0 && i === after + 1 ? '<span class="group">資料</span>' : ''}<a href="#${t.id}">${t.feature ? `${t.feature}. ` : ''}${inline(t.title)}</a>${t.sub.length ? `<div class="sub">${t.sub.map(([id, s]) => `<a href="#${id}">${s}</a>`).join('')}</div>` : ''}`).join('');
-html = html.replace('\0toc\0', () => `<aside class="side"><details class="toc" open><summary>目次</summary><nav aria-label="目次">${nav}</nav></details></aside>`);
+const nav = toc.map((t, i) => `${i === first ? `<span class="group">${label.features}</span>` : first >= 0 && i === after + 1 ? `<span class="group">${label.reference}</span>` : ''}<a href="#${t.id}">${t.feature ? `${t.feature}. ` : ''}${inline(t.title)}</a>${t.sub.length ? `<div class="sub">${t.sub.map(([id, s]) => `<a href="#${id}">${s}</a>`).join('')}</div>` : ''}`).join('');
+html = html.replace('\0toc\0', () => `<aside class="side"><details class="toc" open><summary>${label.toc}</summary><nav aria-label="${label.toc}">${nav}</nav></details></aside>`);
 
 const css = [readFileSync(join(ASSETS, 'page.css'), 'utf8'), ...[...colors].map(([c, k]) => `pre .${k} { color: ${c} }`), opt.css ? readFileSync(opt.css, 'utf8') : ''].join('\n');
 html = html.replace('</head>', () => `<style>\n${css}\n</style>\n</head>`).replace('</body>', () => `<script type="module">\n${readFileSync(join(ASSETS, 'page.js'), 'utf8')}</script>\n</body>`);

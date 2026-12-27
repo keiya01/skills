@@ -1,6 +1,6 @@
 # Page components
 
-Write the page as HTML with the `x-*` components below. `scripts/build.mjs` expands them into one self-contained file. Start from `assets/template.html`, which already contains the full structure. Use plain HTML for paragraphs, lists, and tables.
+Write the page as HTML with the `x-*` components below. `scripts/build.mjs` expands them into one self-contained file. Start from `assets/template.html`, which already contains the full structure, and set `<html lang>` to the language of the page. Fixed headings and labels are in Japanese for `ja` and in English for any other language. Use plain HTML for paragraphs, lists, and tables.
 
 ```sh
 npm install --prefix <skill>/scripts   # first time only
@@ -45,6 +45,6 @@ In attribute values, `` `text` `` becomes inline code. Write `"` as `&quot;`, `<
 
 Resize images to about twice their displayed width before embedding.
 
-Useful classes: `columns` places two blocks side by side, and `<span class="tag">推測</span>` marks an inference.
+Useful classes: `columns` places two blocks side by side, and `<span class="tag">推測</span>` (or `Inference`) marks an inference.
 
 The build stops with the reason when a component or attribute is unknown, `find` matches zero or several lines, a file is missing, a feature lacks a heading, or an internal link has no target.

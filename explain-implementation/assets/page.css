@@ -8,6 +8,9 @@
 }
 :root[data-theme=light] { color-scheme: light }
 :root[data-theme=dark] { color-scheme: dark }
+/* 決まった文言。日本語以外のページでは英語にする */
+:root { --see-all: " View in full"; --feature: "Feature " }
+:root:lang(ja) { --see-all: " 全体で見る"; --feature: "機能 " }
 * { box-sizing: border-box; min-width: 0 }
 html { scroll-padding-top: 20px }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 500 16px/1.8 var(--font); overflow-x: clip }
@@ -73,7 +76,7 @@ footer { border-top: 1px solid var(--line); margin-top: 70px; padding-top: 20px;
 .src { margin: 14px 0 0; background: var(--code); color: #e6efe9 }
 .src > a, .src > span { display: block; background: var(--code-head); color: #fff; font: 13px/1.4 var(--mono); padding: 9px 16px; text-decoration: none; overflow-wrap: anywhere }
 .src > a:hover { background: #24594a }
-.src > a::after { content: " 全体で見る"; font-size: 12px; color: #bfe0d0 }
+.src > a::after { content: var(--see-all); font-size: 12px; color: #bfe0d0 }
 .src + p { margin-top: 16px }
 pre { margin: 0; padding: 12px 0; font: 13px/1.6 var(--mono); tab-size: 2; white-space: pre; overflow-x: auto; overscroll-behavior-x: contain }
 /* 全行を1つの箱に入れる。行ごとに分けると、右へ送ったときに行番号が消える */
@@ -143,7 +146,7 @@ summary span { color: var(--soft); font-size: 15px }
   td:first-child { font-weight: 900 }
   td:empty { display: none }
   td[data-unit]::after { content: attr(data-unit) }
-  .files .use:not(:empty)::before { content: "機能 " }
+  .files .use:not(:empty)::before { content: var(--feature) }
   .files .use a { display: inline-block; padding: 4px 8px }
 }
 @media print {

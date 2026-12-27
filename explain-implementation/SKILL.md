@@ -11,7 +11,7 @@ Write a self-contained HTML page for a person reviewing an implementation you or
 
 - Read the current source, tests, docs, and the request history. Confirm which version is being explained.
 - List the features a user or caller can see: UI, commands, APIs, file formats. For each, find the reason, the interface, the files, and the tests.
-- Take reasons from the user's words, specs, or commits. Mark a reason as 推測 when it is your inference, and as 実装者の判断 when nobody asked for it.
+- Take reasons from the user's words, specs, or commits. Mark a reason as an inference (推測) when it is yours, and as the implementer's decision (実装者の判断) when nobody asked for it.
 - Run one representative example. Capture real input, intermediate values, and output. Run the tests.
 - Look for problems as a reviewer would. Reproduce each one before listing it. Do not change the code.
 
@@ -21,12 +21,12 @@ Organize by feature, not by file or execution order. Use this order:
 
 1. **Overview**: what it is in two sentences, the result as a picture, what to review first with links, and what is verified or not.
 2. **Whole picture**: one flow from input to output, with the feature number and file for each stage. Follow with the file tree, one role per file.
-3. **Features**: one numbered section each, always with the same five headings:
-   - なぜ作ったか: the problem or request, and its source
-   - 何ができるか: the interface with a real example and its result
-   - どう作ったか: the related files, the concept behind the approach, then the steps in order, each with a short explanation and the code that does it
-   - どう確かめたか: the tests that protect it, and what they do not cover
-   - レビューで見てほしい所: decisions, trade-offs, and known problems, written so the reader can agree or object
+3. **Features**: one numbered section each, always with the same five parts. The build writes their headings in Japanese when the page's `lang` is `ja`, and in English otherwise:
+   - Why: the problem or request, and its source
+   - What: the interface with a real example and its result
+   - How: the related files, the concept behind the approach, then the steps in order, each with a short explanation and the code that does it
+   - Test: the tests that protect it, and what they do not cover
+   - Review: decisions, trade-offs, and known problems, written so the reader can agree or object
 4. **Reference**: shared data shapes, where to make common changes, full source.
 
 Explain the concept before the code: what problem the approach solves and how it thinks about it, in words a reader new to the topic can follow. Then show how the code does it.
