@@ -1,0 +1,1 @@
+{ "label": "なし", "description": "何も動かさない。animate で指定した要素だけを動かしたいときに使う", "animate": {} }

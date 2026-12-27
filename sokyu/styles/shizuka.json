@@ -1,0 +1,69 @@
+{
+  "label": "静か",
+  "description": "余白と縦書きの明朝。写真を切り抜いて紙面のように見せる",
+  "use_for": "スイーツ、和食、化粧品、工芸、宿、ブランド紹介",
+  "needs": "見出しは1行8文字・2行まで。価格やバッジは控えめに見える",
+  "colors": { "ink": "#1F2925", "paper": "#EDF0EE", "accent": "#9E3B2C", "onAccent": "#FFFFFF" },
+  "photo": { "contrast": 1.02, "saturate": 0.94 },
+  "text": {
+    "eyebrow": { "font": "ShipporiMincho-SemiBold", "size": 28, "tracking": 0.08, "color": "accent" },
+    "headline": {
+      "font": "ShipporiMincho-SemiBold",
+      "size": 92,
+      "tracking": 0.06,
+      "lineHeight": 1.42,
+      "vertical": true,
+      "color": "ink",
+      "emphasis": { "color": "accent" }
+    },
+    "sub": { "font": "ShipporiMincho-SemiBold", "size": 31, "tracking": 0.03, "lineHeight": 1.75, "color": "ink" },
+    "price": { "font": "ShipporiMincho-SemiBold", "size": 78, "color": "ink" },
+    "points": { "font": "ShipporiMincho-SemiBold", "size": 25, "color": "ink", "border": "ink" },
+    "cta": { "font": "ShipporiMincho-SemiBold", "size": 29, "shape": "underline", "color": "accent" },
+    "note": { "font": "ZenKakuGothicNew-Medium", "size": 20, "color": "ink" },
+    "brand": { "font": "ShipporiMincho-SemiBold", "size": 34, "tracking": 0.12, "color": "ink" }
+  },
+  "badge": { "font": "ShipporiMincho-SemiBold", "shape": "circle", "bg": "accent", "color": "onAccent", "size": 170, "emphasisScale": 1.6 },
+  "layouts": {
+    "tall": {
+      "photo": { "rect": [0, 0, 0.72, 0.745] },
+      "groups": [
+        { "rect": [0.75, 0.06, 0.2, 0.665], "align": "center", "items": ["headline"] },
+        { "rect": [0.07, 0.785, 0.55, 0.165], "valign": "top", "gap": 24, "items": ["eyebrow", "sub", "points", "note"] },
+        { "rect": [0.64, 0.785, 0.29, 0.165], "valign": "bottom", "align": "right", "gap": 18, "items": ["logo", "brand", "price", "cta"] }
+      ],
+      "badge": { "at": [0.13, 0.1] }
+    },
+    "square": {
+      "photo": { "rect": [0, 0, 0.7, 0.7] },
+      "groups": [
+        { "rect": [0.73, 0.06, 0.22, 0.62], "align": "center", "items": ["headline"] },
+        { "rect": [0.07, 0.745, 0.54, 0.2], "gap": 24, "items": ["eyebrow", "sub", "points", "note"] },
+        { "rect": [0.63, 0.745, 0.3, 0.2], "valign": "bottom", "align": "right", "gap": 16, "items": ["logo", "brand", "price", "cta"] }
+      ],
+      "badge": { "at": [0.13, 0.13] }
+    },
+    "story": {
+      "photo": { "rect": [0, 0.315, 0.63, 0.685], "subjectAt": [0.5, 0.36] },
+      "groups": [
+        { "rect": [0.73, 0.145, 0.2, 0.47], "align": "center", "items": ["headline"] },
+        { "rect": [0.08, 0.15, 0.6, 0.135], "gap": 22, "items": ["eyebrow", "sub", "points", "note"] },
+        { "rect": [0.66, 0.64, 0.275, 0.155], "valign": "bottom", "align": "right", "gap": 22, "items": ["logo", "brand", "price", "cta"] }
+      ],
+      "badge": { "at": [0.18, 0.39] }
+    },
+    "wide": {
+      "photo": { "rect": [0, 0, 0.57, 1] },
+      "groups": [
+        { "rect": [0.8, 0.09, 0.16, 0.82], "align": "right", "items": ["headline"] },
+        {
+          "rect": [0.605, 0.12, 0.19, 0.76],
+          "valign": "bottom",
+          "gap": 28,
+          "items": ["eyebrow", "sub", "points", "price", "cta", "logo", "brand", "note"]
+        }
+      ],
+      "badge": { "at": [0.1, 0.18], "size": 190 }
+    }
+  }
+}

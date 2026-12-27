@@ -1,0 +1,22 @@
+{
+  "label": "しずか",
+  "description": "写真がゆっくり寄り、文字が1行ずつ静かに現れる",
+  "use_for": "食品、宿、美容、花、ていねいな暮らし",
+  "transition": "fade 700ms ease-in-out",
+  "animate": {
+    "photo": "zoom-in scene linear",
+    "product": "fade-up 1100ms cubic-bezier(0.16, 1, 0.3, 1) 100ms",
+    "subject": "fade-up 1100ms cubic-bezier(0.16, 1, 0.3, 1) 100ms",
+    "layers": "fade-up 1000ms cubic-bezier(0.16, 1, 0.3, 1) 200ms",
+    "logo": "fade-in 800ms ease-out 100ms",
+    "brand": "fade-in 800ms ease-out 100ms",
+    "eyebrow": "fade-in 800ms ease-out 200ms",
+    "headline": { "animation": "fade-up 1100ms cubic-bezier(0.16, 1, 0.3, 1) 300ms", "split": "lines", "stagger": "180ms" },
+    "sub": "fade-up 900ms cubic-bezier(0.16, 1, 0.3, 1) 800ms",
+    "points": "fade-up 900ms cubic-bezier(0.16, 1, 0.3, 1) 900ms",
+    "price": "fade-up 900ms cubic-bezier(0.16, 1, 0.3, 1) 1000ms",
+    "badge": "fade-in 800ms ease-out 1100ms",
+    "cta": "fade-up 900ms cubic-bezier(0.16, 1, 0.3, 1) 1200ms",
+    "note": "fade-in 800ms ease-out 1200ms"
+  }
+}

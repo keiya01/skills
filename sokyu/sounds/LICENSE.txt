@@ -1,0 +1,8 @@
+The .wav files in this folder are by Kenney (www.kenney.nl), unmodified:
+"Interface Sounds" (1.0) and, for mouseclick1.wav, "UI SFX Set".
+
+License: Creative Commons Zero (CC0)
+http://creativecommons.org/publicdomain/zero/1.0/
+
+Free to use in personal, educational and commercial projects. Credit is not mandatory.
+WAV conversions from https://github.com/Calinou/kenney-interface-sounds and https://github.com/Calinou/kenney-ui-audio

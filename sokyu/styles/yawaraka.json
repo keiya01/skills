@@ -1,0 +1,122 @@
+{
+  "label": "やわらか",
+  "description": "丸ゴシックと弧を描く色面。写真を上に、言葉を下にまとめる",
+  "use_for": "カフェ、子ども向け、美容、暮らし、習いごと、募集",
+  "needs": "見出しは1行9文字前後・2行。points を2〜3個添えるとまとまる",
+  "colors": { "ink": "#4A1F3D", "paper": "#FBE9EF", "accent": "#B02A66", "onAccent": "#FFFFFF", "mark": "#F7C4D6" },
+  "photo": { "brightness": 1.05, "contrast": 0.98 },
+  "text": {
+    "eyebrow": { "font": "ZenMaruGothic-Bold", "size": 32, "tracking": 0.04, "color": "accent" },
+    "headline": {
+      "kerning": "optical",
+      "kerningAmount": 0.75,
+      "font": "ZenMaruGothic-Black",
+      "size": 90,
+      "lineHeight": 1.3,
+      "align": "center",
+      "color": "ink",
+      "emphasis": { "color": "accent", "marker": { "color": "mark", "height": 0.3 } }
+    },
+    "sub": { "font": "ZenMaruGothic-Bold", "size": 32, "lineHeight": 1.6, "align": "center", "color": "ink" },
+    "price": { "font": "ZenMaruGothic-Black", "size": 110, "color": "accent", "subColor": "ink" },
+    "points": { "font": "ZenMaruGothic-Bold", "size": 28, "color": "ink", "check": "accent", "align": "center" },
+    "cta": { "font": "ZenMaruGothic-Black", "size": 34, "shape": "pill", "bg": "accent", "color": "onAccent" },
+    "note": { "font": "ZenMaruGothic-Bold", "size": 21, "color": "ink" },
+    "brand": { "font": "ZenMaruGothic-Black", "size": 32, "color": "ink" }
+  },
+  "badge": {
+    "font": "ZenMaruGothic-Black",
+    "shape": "circle",
+    "bg": "accent",
+    "color": "onAccent",
+    "ring": "onAccent",
+    "size": 220,
+    "rotate": -8,
+    "emphasisScale": 1.7
+  },
+  "layouts": {
+    "tall": {
+      "photo": { "rect": [0, 0, 1, 0.62] },
+      "shapes": [{ "type": "arc", "rect": [0, 0.52, 1, 0.48], "depth": 55, "color": "paper" }],
+      "groups": [
+        {
+          "rect": [0.07, 0.575, 0.86, 0.38],
+          "align": "center",
+          "valign": "middle",
+          "gap": 26,
+          "items": [
+            "eyebrow",
+            "headline",
+            "sub",
+            "points",
+            { "row": ["price", "cta"], "gap": 40 },
+            { "row": ["logo", "brand", "note"], "gap": 24 }
+          ]
+        }
+      ],
+      "badge": { "at": [0.845, 0.14] }
+    },
+    "square": {
+      "photo": { "rect": [0, 0, 1, 0.56] },
+      "shapes": [{ "type": "arc", "rect": [0, 0.44, 1, 0.56], "depth": 50, "color": "paper" }],
+      "groups": [
+        {
+          "rect": [0.07, 0.505, 0.86, 0.45],
+          "align": "center",
+          "valign": "middle",
+          "gap": 22,
+          "items": [
+            "eyebrow",
+            "headline",
+            "sub",
+            "points",
+            { "row": ["price", "cta"], "gap": 40 },
+            { "row": ["logo", "brand", "note"], "gap": 24 }
+          ]
+        }
+      ],
+      "badge": { "at": [0.86, 0.16], "size": 210 }
+    },
+    "story": {
+      "photo": { "rect": [0, 0.42, 1, 0.58], "subjectAt": [0.5, 0.4] },
+      "shapes": [{ "type": "arc", "rect": [0, 0, 1, 0.52], "depth": 50, "edge": "bottom", "color": "paper" }],
+      "groups": [
+        {
+          "rect": [0.075, 0.15, 0.85, 0.315],
+          "align": "center",
+          "valign": "middle",
+          "gap": 28,
+          "items": [
+            "eyebrow",
+            "headline",
+            "sub",
+            "points",
+            { "row": ["price", "cta"], "gap": 40 },
+            { "row": ["logo", "brand", "note"], "gap": 24 }
+          ]
+        }
+      ],
+      "badge": { "at": [0.785, 0.62] }
+    },
+    "wide": {
+      "photo": { "rect": [0.5, 0, 0.5, 1] },
+      "groups": [
+        {
+          "rect": [0.035, 0.08, 0.43, 0.84],
+          "align": "center",
+          "valign": "middle",
+          "gap": 24,
+          "items": [
+            "eyebrow",
+            "headline",
+            "sub",
+            "points",
+            { "row": ["price", "cta"], "gap": 30 },
+            { "row": ["logo", "brand", "note"], "gap": 20 }
+          ]
+        }
+      ],
+      "badge": { "at": [0.9, 0.2], "size": 230 }
+    }
+  }
+}

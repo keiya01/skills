@@ -1,0 +1,20 @@
+{
+  "image": "photo.jpg",
+  "style": "tokka",
+  "focus": [
+    0.5,
+    0.6
+  ],
+  "eyebrow": "12月26日(土)・27日(日)",
+  "headline": "焼きたて\nクロワッサン",
+  "sub": "2日間だけの\n*まとめ買い*",
+  "price": {
+    "label": "5個セット",
+    "was": "1,400円",
+    "value": "980",
+    "unit": "円",
+    "note": "税込"
+  },
+  "badge": "いまなら\n*30%*\nOFF",
+  "cta": "店舗を見る"
+}

@@ -1,0 +1,18 @@
+{
+  "$comment": "効果音の一覧。move は動いている間に鳴らす音で、着く時刻に鳴り終わりを合わせる。gain はほかの音と比べた大きさ(dB)",
+  "slide": { "file": "maximize_006.wav", "label": "面や場面が動く音", "move": true, "gain": -6 },
+  "rise": { "file": "maximize_005.wav", "label": "物が飛び込む、上がっていく音", "move": true, "gain": -5 },
+  "fall": { "file": "minimize_006.wav", "label": "下がっていく音", "move": true, "gain": -6 },
+  "scroll": { "file": "scroll_001.wav", "label": "こする、流れる音", "move": true, "gain": -8 },
+  "drop": { "file": "drop_002.wav", "label": "物が着く、軽い音", "gain": 0 },
+  "thud": { "file": "drop_004.wav", "label": "物が着く、余韻のある音", "gain": 0 },
+  "pluck": { "file": "pluck_001.wav", "label": "はじく音。文字を1字ずつ出すとき", "gain": -5 },
+  "bong": { "file": "bong_001.wav", "label": "丸く低い音", "gain": -3 },
+  "glass": { "file": "glass_001.wav", "label": "ガラスのような高い音", "gain": -5 },
+  "sparkle": { "file": "glass_004.wav", "label": "余韻の長い、高い音", "gain": -5 },
+  "chime": { "file": "confirmation_002.wav", "label": "決まったことを知らせる音", "gain": -4 },
+  "click": { "file": "click_001.wav", "label": "ボタンを押す音", "gain": -4 },
+  "mouse": { "file": "mouseclick1.wav", "label": "マウスのクリック", "gain": -5 },
+  "tick": { "file": "tick_001.wav", "label": "小さく刻む音。文字を打つとき", "gain": -8 },
+  "switch": { "file": "switch_003.wav", "label": "スイッチを入れる音", "gain": -4 }
+}

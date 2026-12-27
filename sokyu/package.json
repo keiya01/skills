@@ -1,0 +1,38 @@
+{
+  "name": "sokyu",
+  "version": "0.1.0",
+  "description": "写真や動画の上に見出し・価格・バッジ・ボタンを載せて、バナーやInstagram用の画像・動画を書き出すローカルCLI",
+  "type": "module",
+  "bin": {
+    "sokyu": "bin/sokyu.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "styles",
+    "motions",
+    "sounds",
+    "fonts",
+    "references",
+    "examples",
+    "SKILL.md",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "private": true,
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "budoux": "^0.11.0"
+  },
+  "devDependencies": {
+    "fast-check": "^4.11.1"
+  },
+  "optionalDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

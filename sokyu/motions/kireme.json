@@ -1,0 +1,22 @@
+{
+  "label": "きれめ",
+  "description": "文字が端から拭き出され、場面が横へ勢いよく切り替わる",
+  "use_for": "サービス紹介、アプリ、採用、スポーツ",
+  "transition": "wipe-left 450ms cubic-bezier(0.7, 0, 0.2, 1)",
+  "animate": {
+    "photo": "zoom-in scene linear",
+    "product": "fade-left 700ms cubic-bezier(0.16, 1, 0.3, 1) 100ms",
+    "subject": "fade-left 700ms cubic-bezier(0.16, 1, 0.3, 1) 100ms",
+    "layers": "fade-up 800ms cubic-bezier(0.16, 1, 0.3, 1) 150ms",
+    "logo": "fade-in 400ms ease-out",
+    "brand": "fade-in 400ms ease-out",
+    "eyebrow": "wipe-right 500ms cubic-bezier(0.7, 0, 0.2, 1) 100ms",
+    "headline": { "animation": "wipe-right 650ms cubic-bezier(0.7, 0, 0.2, 1) 200ms", "split": "lines", "stagger": "120ms" },
+    "sub": "fade-right 500ms ease-out 700ms",
+    "points": "fade-right 500ms ease-out 800ms",
+    "price": "fade-right 500ms ease-out 850ms",
+    "badge": "pop 450ms ease-out 900ms",
+    "cta": "wipe-right 450ms cubic-bezier(0.7, 0, 0.2, 1) 950ms",
+    "note": "fade-in 400ms ease-out 1000ms"
+  }
+}

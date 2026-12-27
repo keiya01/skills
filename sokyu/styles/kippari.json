@@ -1,0 +1,78 @@
+{
+  "label": "きっぱり",
+  "description": "写真を全面に敷き、太いゴシックを大きく置く。下に色の帯で行動をうながす",
+  "use_for": "旅行、スポーツ、採用、サービス紹介、イベント",
+  "needs": "空や壁など、静かな部分がある写真に向く。見出しは1行8文字・2〜3行",
+  "colors": { "ink": "#0C2230", "paper": "#FFFFFF", "accent": "#FFC21A", "onAccent": "#0C2230" },
+  "photo": { "contrast": 1.05, "saturate": 1.05 },
+  "text": {
+    "eyebrow": { "font": "ZenKakuGothicNew-Bold", "size": 34, "tracking": 0.03, "color": "auto" },
+    "headline": {
+      "kerning": "optical",
+      "kerningAmount": 0.75,
+      "font": "ZenKakuGothicNew-Black",
+      "size": 128,
+      "tracking": 0,
+      "lineHeight": 1.2,
+      "color": "auto",
+      "emphasis": { "color": "accent", "onLight": { "color": "auto", "marker": { "color": "accent", "height": 0.42 } } }
+    },
+    "sub": { "font": "ZenKakuGothicNew-Bold", "size": 34, "lineHeight": 1.55, "color": "auto" },
+    "price": { "font": "ZenKakuGothicNew-Black", "size": 120, "tracking": -0.02, "color": "onAccent" },
+    "points": { "font": "ZenKakuGothicNew-Bold", "size": 28, "color": "auto", "border": "auto" },
+    "cta": { "font": "ZenKakuGothicNew-Black", "size": 36, "shape": "rect", "bg": "ink", "color": "paper" },
+    "note": { "font": "ZenKakuGothicNew-Bold", "size": 21, "color": "onAccent" },
+    "brand": { "font": "ZenKakuGothicNew-Black", "size": 36, "color": "onAccent" }
+  },
+  "badge": { "font": "ZenKakuGothicNew-Black", "shape": "circle", "bg": "accent", "color": "onAccent", "size": 220, "emphasisScale": 1.9 },
+  "layouts": {
+    "tall": {
+      "photo": { "rect": [0, 0, 1, 1], "subjectAt": [0.5, 0.59] },
+      "shapes": [{ "type": "rect", "rect": [0, 0.86, 1, 0.14], "color": "accent", "with": ["logo", "brand", "price", "note", "cta"] }],
+      "groups": [
+        { "rect": [0.065, 0.06, 0.87, 0.5], "gap": 26, "scrim": "top", "items": ["eyebrow", "headline", "sub", "points"] },
+        {
+          "rect": [0.065, 0.872, 0.87, 0.116],
+          "valign": "middle",
+          "items": [{ "row": [{ "col": ["logo", "brand", "price", "note"], "gap": 8 }, "cta"], "justify": "between" }]
+        }
+      ],
+      "badge": { "at": [0.84, 0.745] },
+      "text": { "price": { "size": 92 } }
+    },
+    "story": {
+      "photo": { "rect": [0, 0, 1, 1], "subjectAt": [0.5, 0.6] },
+      "groups": [
+        { "rect": [0.07, 0.15, 0.86, 0.34], "gap": 28, "scrim": "top", "items": ["eyebrow", "headline", "sub", "points"] },
+        {
+          "rect": [0.07, 0.665, 0.86, 0.13],
+          "valign": "middle",
+          "box": { "color": "accent", "pad": 24, "fill": "rect" },
+          "items": [{ "row": [{ "col": ["logo", "brand", "price", "note"], "gap": 8 }, "cta"], "justify": "between" }]
+        }
+      ],
+      "badge": { "at": [0.785, 0.59] }
+    },
+    "wide": {
+      "mirror": true,
+      "photo": { "rect": [0, 0, 1, 1], "subjectAt": [0.7, 0.5] },
+      "shapes": [{ "type": "rect", "rect": [0, 0.82, 1, 0.18], "color": "accent", "with": ["logo", "brand", "price", "note", "cta"] }],
+      "groups": [
+        {
+          "rect": [0.05, 0.09, 0.6, 0.67],
+          "valign": "middle",
+          "gap": 20,
+          "scrim": "left",
+          "items": ["eyebrow", "headline", "sub", "points"]
+        },
+        {
+          "rect": [0.05, 0.83, 0.9, 0.16],
+          "valign": "middle",
+          "items": [{ "row": [{ "row": ["logo", "brand", "price", "note"], "gap": 24 }, "cta"], "justify": "between" }]
+        }
+      ],
+      "badge": { "at": [0.86, 0.26] },
+      "text": { "price": { "size": 80 } }
+    }
+  }
+}
