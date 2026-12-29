@@ -1,0 +1,12 @@
+{
+  "id": "PD-001",
+  "title": "",
+  "priority": "normal",
+  "status": "draft",
+  "dependsOn": [],
+  "refs": {
+    "spec": "spec.md"
+  },
+  "approvals": [],
+  "evidence": []
+}

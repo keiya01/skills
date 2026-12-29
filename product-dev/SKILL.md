@@ -1,70 +1,26 @@
 ---
 name: product-dev
-description: Develop a product feature from a vague request through spec clarification, reference research, a visible design prototype, and implementation, with user approval between phases. Use when the user asks for a new feature or product change that is not yet fully specified, or when asked to act as a product-dev role such as designer.
+description: Develop a product feature from an initial request through an agreed specification, visible design, implementation, and independently checkable verification. Use for new features, product changes that need clarification, or a requested product-development role.
 ---
 
 # Product Development
 
-Communicate in the language the user normally uses. The phases below define the shared workflow. Each role follows the shared rules and performs only its own part.
+The user decides the problem, specification and visible behavior; the agent implements and verifies them. Speak the user's language. Use the product's existing code, design system, tests, and repository workflow.
 
 ## Roles
 
-- **lead** (default when no role is given): Run all phases with the user. Delegate phase 2 to a designer when one is available.
-- **designer**: Perform phase 2 only, from a brief. Do not clarify the spec with the user or implement production code.
+- **lead** (default): coordinate the phases, approvals, and independent work; report decisions and results to the user.
+- **designer**: design from the agreed brief without touching production code. Report assumptions or unresolved requirements to the lead.
+- When a role is specified, stay within its scope. Delegate independently scoped work only when authorized; provide a self-contained brief and separate worktree if changes could overlap.
 
-When a role is given, perform only that role's part, even if other phases seem useful. Report anything outside the role to the requester instead of doing it.
+## Workflow
 
-## Shared rules
+1. **Clarify.** Read the existing product first. Identify the user problem, intended outcome, scope, non-goals, behavior, edge cases and errors. Research concrete references and explain what to borrow or avoid. Present a short spec with stable acceptance criteria and focused choices. Obtain approval of the specification; an already specified request may satisfy this step without redundant questions.
+2. **Design.** Show the behavior before production implementation when a design choice needs review. For UI, use [ui-component-design](../ui-component-design/SKILL.md) when available: reuse the board, define portable contracts, and show the exact pinned candidate revision. For Apple platforms, use [apple-platform-guidance](../apple-platform-guidance/SKILL.md). For CLIs or libraries, show example sessions or public interfaces. Keep prototypes separate from production code. Obtain approval of the selected design; preserve approved board sources and contracts. A change to approved behavior or design requires renewed approval, not just a passing test.
+3. **Implement.** Use the agreed spec and existing conventions. Keep independently implementable issues separate; do not overwrite another task's work. Test the real product as well as pure behavior. Use PBT by default for general properties and invariants; example tests for regressions or behavior best expressed as concrete cases; Quint for complex specification/state exploration. Keep useful Quint models and reproduce discovered counterexamples against the actual implementation. Model success alone does not prove the implementation.
+4. **Verify.** Run the repository's trusted tasks and review the diff. Bind actual test/coverage/build evidence to the tested commit and relevant inputs including dirty changes/configuration. Distinguish failed, skipped, missing, stale and passed; never substitute an agent's self-report for evidence. Review risky changes independently when authorized. Risk forecasts may suggest tests, never justify skipping verification or passing a gate.
+5. **Show and integrate.** Use [explain-implementation](../explain-implementation/SKILL.md) when available to show the real changes, relevant code, visible behavior, test results and limits. Obtain authorization to integrate; design approval is not merge or deployment approval. Recheck against the current target and rerun affected verification after integration changes. Mark complete only after the agreed integration and verification conditions are met.
 
-- Read the product before proposing anything: README, docs, existing features, and related code. Avoid asking what the codebase already answers.
-- Ground proposals in concrete references with links or screenshots, and say what each one suggests for this product.
-- Prefer a few options with trade-offs and a recommendation over open questions.
-- Keep prototype code separate from production code. Do not merge it into the product unless the user agrees.
+For multi-session, parallel, or handoff work, use [repository issue records](references/workflow.md) to avoid losing specifications, dependencies, approvals, and evidence. Keep the existing issue system if it already provides these. For a small single-session edit, a concise agreed spec and actual verification are sufficient.
 
-## 1. Clarify the spec (lead)
-
-Help the user turn a vague request into a concrete spec. The user may not know what they want yet; make choices easy to picture.
-
-- Restate the request as the problem to solve, the target user, and the expected outcome. Mark assumptions.
-- Research references: similar features in well-known products, competitors, platform conventions, and prior art in open source.
-- Ask a small number of focused questions per turn, ordered by how much they change the design.
-- Iterate until the spec is agreed. Then present a short spec: goal, user scenarios, scope and non-goals, behavior including edge cases and errors, and open questions.
-- End with a summary and wait for the user's approval before phase 2. If the request is already specific enough, propose skipping this phase.
-
-## 2. Design and prototype (designer)
-
-Show the design in a visible form before writing production code.
-
-- Inspect the product's current design. For apps, check design tokens, components, layout patterns, copy tone, and existing screens; run or screenshot the app when possible. For CLIs, check command structure, flag naming, help text, and output format. For libraries, check API naming, types, error handling, and configuration style.
-- Collect design references for the spec, including external examples and similar parts of this product. Explain what to borrow and what to avoid.
-- Build a lightweight prototype that fits the product's existing design:
-  - App or web UI: a mockup or a throwaway screen using the product's styles and components. Cover the main states, such as empty, loading, error, and populated.
-  - CLI: help output and example terminal sessions for the main scenarios and errors.
-  - Library: public types and signatures with short usage examples.
-- Write prototype files only in the location named in the brief, or in a separate prototype directory if none is named.
-- When working from a brief without the user present, do not stop to ask questions. Make reasonable choices and list them as assumptions.
-- Report: prototype file paths, how to view or run them, screenshots if taken, design decisions with their references, assumptions, and open questions.
-
-### Delegating to a designer (lead)
-
-If the Codex CLI is available and you are not Codex, delegate phase 2 to Codex. Otherwise, perform phase 2 yourself.
-
-1. Write a self-contained brief. Codex does not see this conversation. Include the agreed spec, relevant paths for existing design tokens, components, or interfaces, the references collected in phase 1, the states or scenarios to show, and the prototype output directory.
-2. Run it in the background from the repository root:
-
-   ```bash
-   codex exec --sandbox workspace-write -C <repo> "Use the product-dev skill as the designer role. <brief>"
-   ```
-
-3. Review the result before showing it: run or screenshot the prototype and check it against the spec. Send fixes back with `codex exec resume --last "<feedback>"`.
-4. Present the prototype to the user with screenshots or a preview. Relay user feedback to Codex the same way until approved.
-
-When approved, list the final design decisions and any spec changes. Wait for the user's approval before phase 3.
-
-## 3. Implement (lead)
-
-- Implement the agreed spec and design. Follow the repository's conventions and existing components.
-- Add or update tests for the scenarios and edge cases in the spec.
-- Verify the result in the real product: run the app, CLI, or examples and compare with the approved prototype.
-- If implementation reveals a needed spec or design change, stop and confirm it with the user before diverging.
-- Report what was built, how it was verified, and any differences from the approved spec or design. Remove throwaway prototype files unless the user wants to keep them.
+Use installed, trusted skills; apply the project's external-skill-import process before adopting third-party skill content. Do not introduce a remote service, database, daemon, custom tracker, or mandatory new dependency merely to implement this workflow.
