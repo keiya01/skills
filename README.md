@@ -24,17 +24,17 @@ The skills reply in the language you normally use. sokyu's command output and [R
 
 From a single photo, it exports a web banner, an Instagram post, and a story, each with a layout that suits its size.
 
-![A croissant photo with the headline "Freshly Baked Croissants", as a web banner, an Instagram post, and a story](.github/assets/sokyu-bakery-en.jpg)
+![A croissant photo with the headline "Freshly Baked Croissants", as a web banner, an Instagram post, and a story](assets/sokyu-bakery-en.jpg)
 
 It can also cut a product out of a photo and place it on colored shapes.
 
-![Cut-out headphones with the headline "Sorane is here.", in three sizes](.github/assets/sokyu-headphone-en.jpg)
+![Cut-out headphones with the headline "Sorane is here.", in three sizes](assets/sokyu-headphone-en.jpg)
 
 It makes videos too, with motion and sound effects for text and products. Click an image to open the original video.
 
 | Photo slideshow | Cut-out product (with sound) | App promo, recorded automatically (with sound) |
 |:---:|:---:|:---:|
-| [![A bakery video that moves through several photos](.github/assets/sokyu-bakery-video-en.gif)](.github/assets/sokyu-bakery-video-en.mp4) | [![Headphones spin into view and the headline appears one character at a time](.github/assets/sokyu-headphone-video-en.gif)](.github/assets/sokyu-headphone-video-en.mp4) | [![A booking is made in an app shown inside a phone frame](.github/assets/sokyu-app-video-en.gif)](.github/assets/sokyu-app-video-en.mp4) |
+| [![A bakery video that moves through several photos](assets/sokyu-bakery-video-en.gif)](assets/sokyu-bakery-video-en.mp4) | [![Headphones spin into view and the headline appears one character at a time](assets/sokyu-headphone-video-en.gif)](assets/sokyu-headphone-video-en.mp4) | [![A booking is made in an app shown inside a phone frame](assets/sokyu-app-video-en.gif)](assets/sokyu-app-video-en.mp4) |
 
 The shops, products, and app in these examples are fictional.
 
@@ -42,7 +42,7 @@ The shops, products, and app in these examples are fictional.
 
 It brings the processing flow, the ideas behind the code, and the code itself together on one page, with figures and a table of contents. This is part of a page explaining sokyu's video feature.
 
-![A flow diagram and its results on the left, and an explanation with code on the right](.github/assets/explain-implementation-en.png)
+![A flow diagram and its results on the left, and an explanation with code on the right](assets/explain-implementation-en.png)
 
 ### external-skill-import
 
@@ -74,7 +74,7 @@ Some skills need other software:
 - Fonts (`sokyu/fonts/`): SIL Open Font License 1.1. The license texts are in the `OFL-*.txt` files in the same folder
 - Sound effects (`sokyu/sounds/`): by Kenney, CC0. See [LICENSE.txt](sokyu/sounds/LICENSE.txt)
 
-The sample images and videos in `.github/assets/` use edited photos under the [Unsplash License](https://unsplash.com/license). The original photos are not covered by the MIT License.
+The sample images and videos in `assets/` use edited photos under the [Unsplash License](https://unsplash.com/license). The original photos are not covered by the MIT License.
 
 - Croissants: [arh Lee](https://unsplash.com/photos/freshly-baked-croissants-on-a-baking-sheet-P3uyZxdjhX8), [David Thielen](https://unsplash.com/photos/a-close-up-of-a-croissant-on-a-table-njBYgZhR65o), [Vicky Nguyen](https://unsplash.com/photos/a-piece-of-bread-sitting-on-top-of-a-cork-coaster-AaRR995SYcE)
 - Headphones: [Moment InFocus](https://unsplash.com/photos/blue-wireless-headphones-on-pink-background-kvZ2ROQJAUw)

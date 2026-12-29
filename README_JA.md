@@ -22,17 +22,17 @@ Claude Code や Codex などのAIエージェントで使うスキル集です�
 
 手持ちの写真1枚から、Webバナー、Instagramの投稿、ストーリーズを、それぞれに合う配置で書き出します。
 
-![クロワッサンの写真に見出しを載せた、Webバナー、Instagram投稿、ストーリーズの3サイズ](.github/assets/sokyu-bakery.jpg)
+![クロワッサンの写真に見出しを載せた、Webバナー、Instagram投稿、ストーリーズの3サイズ](assets/sokyu-bakery.jpg)
 
 写真から商品を切り抜いて、色の面の上に置くこともできます。
 
-![切り抜いたヘッドホンに「ソラネ、新発売。」の見出しを合わせた3サイズ](.github/assets/sokyu-headphone.jpg)
+![切り抜いたヘッドホンに「ソラネ、新発売。」の見出しを合わせた3サイズ](assets/sokyu-headphone.jpg)
 
 文字や商品に動きと効果音を付けた動画も作れます。画像を押すと、元の動画を開けます。
 
 | 写真をつないだスライドショー | 切り抜いた商品の動画(効果音つき) | アプリの操作を自動で撮影した紹介動画(効果音つき) |
 |:---:|:---:|:---:|
-| [![写真が順に切り替わるパン屋の動画](.github/assets/sokyu-bakery-video.gif)](.github/assets/sokyu-bakery-video.mp4) | [![ヘッドホンが回りながら現れ、見出しが1文字ずつ出る動画](.github/assets/sokyu-headphone-video.gif)](.github/assets/sokyu-headphone-video.mp4) | [![スマートフォンの枠の中で予約の操作が進む動画](.github/assets/sokyu-app-video.gif)](.github/assets/sokyu-app-video.mp4) |
+| [![写真が順に切り替わるパン屋の動画](assets/sokyu-bakery-video.gif)](assets/sokyu-bakery-video.mp4) | [![ヘッドホンが回りながら現れ、見出しが1文字ずつ出る動画](assets/sokyu-headphone-video.gif)](assets/sokyu-headphone-video.mp4) | [![スマートフォンの枠の中で予約の操作が進む動画](assets/sokyu-app-video.gif)](assets/sokyu-app-video.mp4) |
 
 見本の店名、商品名、アプリは架空のものです。
 
@@ -40,7 +40,7 @@ Claude Code や Codex などのAIエージェントで使うスキル集です�
 
 処理の流れ、考え方、実際のコードを、図や目次の付いた1つのページにまとめます。次は、sokyu の動画機能を説明したページの一部です。
 
-![左は処理の流れの図と実行結果、右は考え方とコードの説明が並ぶページ](.github/assets/explain-implementation.png)
+![左は処理の流れの図と実行結果、右は考え方とコードの説明が並ぶページ](assets/explain-implementation.png)
 
 ### external-skill-import
 
@@ -72,7 +72,7 @@ ln -s "$PWD/sokyu" ~/.claude/skills/sokyu
 - フォント(`sokyu/fonts/`): SIL Open Font License 1.1。ライセンス文は同じフォルダの `OFL-*.txt` にあります
 - 効果音(`sokyu/sounds/`): Kenney の素材、CC0。詳しくは [LICENSE.txt](sokyu/sounds/LICENSE.txt) にあります
 
-`.github/assets/` の見本画像と動画には、[Unsplash License](https://unsplash.com/license) の写真を加工して使っています。元の写真はMIT Licenseの対象外です。
+`assets/` の見本画像と動画には、[Unsplash License](https://unsplash.com/license) の写真を加工して使っています。元の写真はMIT Licenseの対象外です。
 
 - クロワッサン: [arh Lee](https://unsplash.com/photos/freshly-baked-croissants-on-a-baking-sheet-P3uyZxdjhX8)、[David Thielen](https://unsplash.com/photos/a-close-up-of-a-croissant-on-a-table-njBYgZhR65o)、[Vicky Nguyen](https://unsplash.com/photos/a-piece-of-bread-sitting-on-top-of-a-cork-coaster-AaRR995SYcE)
 - ヘッドホン: [Moment InFocus](https://unsplash.com/photos/blue-wireless-headphones-on-pink-background-kvZ2ROQJAUw)
