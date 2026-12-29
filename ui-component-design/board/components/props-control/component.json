@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "props-control",
+  "name": "Props control",
+  "group": "Board internals",
+  "feature": "Board tooling",
+  "description": "Props control",
+  "preview": "src/previews.ts",
+  "exportName": "propPreview",
+  "props": {
+    "label": {
+      "type": "string",
+      "default": "Disabled"
+    },
+    "checked": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "variants": [
+    {
+      "name": "Default",
+      "props": {}
+    }
+  ],
+  "contract": "contract.json",
+  "implementations": {
+    "web": {
+      "source": [
+        {
+          "kind": "file",
+          "path": "src/controls.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/previews.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/main.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/geometry.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/style.css"
+        }
+      ],
+      "tests": [
+        {
+          "kind": "file",
+          "path": "tests/geometry.test.ts"
+        }
+      ],
+      "verification": {
+        "runner": "vitest-browser",
+        "scope": "preview",
+        "browserCheck": "props-control"
+      }
+    }
+  }
+}

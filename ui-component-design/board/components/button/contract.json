@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "componentId": "button",
+  "cases": [
+    {
+      "id": "single-activation",
+      "initial": {
+        "disabled": false,
+        "count": 0
+      },
+      "actions": [
+        {
+          "type": "activate"
+        }
+      ],
+      "expected": {
+        "disabled": false,
+        "count": 1
+      }
+    },
+    {
+      "id": "disabled-noop",
+      "initial": {
+        "disabled": true,
+        "count": 0
+      },
+      "actions": [
+        {
+          "type": "activate"
+        }
+      ],
+      "expected": {
+        "disabled": true,
+        "count": 0
+      }
+    }
+  ]
+}

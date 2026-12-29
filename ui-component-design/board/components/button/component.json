@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "button",
+  "name": "Button",
+  "group": "Actions",
+  "feature": "Task example",
+  "description": "Button",
+  "preview": "src/previews.ts",
+  "exportName": "buttonPreview",
+  "props": {
+    "label": {
+      "type": "string",
+      "default": "Confirm"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "tone": {
+      "type": "enum",
+      "default": "accent",
+      "options": [
+        "accent",
+        "neutral"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "Primary",
+      "props": {}
+    },
+    {
+      "name": "Neutral",
+      "props": {
+        "tone": "neutral"
+      }
+    },
+    {
+      "name": "Disabled",
+      "props": {
+        "disabled": true
+      }
+    }
+  ],
+  "contract": "contract.json",
+  "implementations": {
+    "web": {
+      "source": [
+        {
+          "kind": "file",
+          "path": "src/models.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/previews.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/controls.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/style.css"
+        }
+      ],
+      "tests": [
+        {
+          "kind": "file",
+          "path": "tests/button.test.ts"
+        }
+      ],
+      "verification": {
+        "runner": "vitest-browser",
+        "scope": "preview",
+        "browserCheck": "button"
+      }
+    }
+  }
+}

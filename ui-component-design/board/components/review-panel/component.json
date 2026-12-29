@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "review-panel",
+  "name": "Focused review panel",
+  "group": "Board internals",
+  "feature": "Review workflow",
+  "description": "Presents the selected variant, an interactive preview, the registered behavior, and the platform test status. Only the requested component appears.",
+  "preview": "src/previews.ts",
+  "exportName": "reviewPanelPreview",
+  "props": {
+    "variant": {
+      "type": "enum",
+      "default": "Default",
+      "options": [
+        "Default",
+        "Disabled"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "Enabled",
+      "props": {}
+    },
+    {
+      "name": "Disabled",
+      "props": {
+        "variant": "Disabled"
+      }
+    }
+  ],
+  "contract": "contract.json",
+  "implementations": {
+    "web": {
+      "source": [
+        {
+          "kind": "file",
+          "path": "src/review-ui.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/controls.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/previews.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/style.css"
+        },
+        {
+          "kind": "file",
+          "path": "scripts/review-store.mjs"
+        },
+        {
+          "kind": "file",
+          "path": "scripts/board.mjs"
+        },
+        {
+          "kind": "file",
+          "path": "scripts/capture.mjs"
+        },
+        {
+          "kind": "file",
+          "path": "scripts/registry.mjs"
+        }
+      ],
+      "tests": [
+        {
+          "kind": "file",
+          "path": "tests/review-store.test.ts"
+        }
+      ],
+      "verification": {
+        "runner": "vitest-browser",
+        "scope": "preview",
+        "browserCheck": "review-panel"
+      }
+    }
+  }
+}

@@ -12,6 +12,7 @@ A collection of skills for AI agents such as Claude Code and Codex. Each folder 
 | [explain-implementation](explain-implementation/) | Explains a finished implementation as a single HTML page covering the reasons, code, tests, and points to review for each feature | "Explain the implementation so I can review it" |
 | [external-skill-import](external-skill-import/) | Inspects a third-party skill in quarantine and rewrites only the safe, useful ideas as your own skill | "Check that this skill is safe, then import it" |
 | [product-dev](product-dev/) | Takes a vague request through spec, reference research, prototype, and implementation, with your approval at each phase | "I want a feature like this. Help me work out the spec" |
+| [ui-component-design](ui-component-design/) | Creates an interactive component board, shared behavior tests and an implementation index across platforms | "Design a feature component and port it to iOS" |
 | [commit](commit/) | Checks the diff and writes a short, clear commit message | "Commit this" |
 
 See `SKILL.md` in each folder for the steps and requirements.
@@ -65,6 +66,7 @@ Some skills need other software:
 
 - **sokyu**: Node.js 20 or later, and ffmpeg for videos
 - **explain-implementation**: Node.js 20 or later
+- **ui-component-design**: Node.js 22.12+ (or Node.js 20.19+), Chrome/Chromium for browser verification, and Swift optionally for the portable contract example
 - **external-skill-import**: Python 3 and the [SkillSpector](https://github.com/NVIDIA/SkillSpector) scanner
 
 ## License

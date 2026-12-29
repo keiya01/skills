@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "half-sheet",
+  "name": "Half sheet",
+  "group": "Overlays",
+  "feature": "Task example",
+  "description": "Half sheet",
+  "preview": "src/previews.ts",
+  "exportName": "modalPreview",
+  "props": {
+    "open": {
+      "type": "boolean",
+      "default": true
+    },
+    "expanded": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "variants": [
+    {
+      "name": "Compact",
+      "props": {}
+    },
+    {
+      "name": "Expanded",
+      "props": {
+        "expanded": true
+      }
+    },
+    {
+      "name": "Closed",
+      "props": {
+        "open": false
+      }
+    }
+  ],
+  "contract": "contract.json",
+  "implementations": {
+    "web": {
+      "source": [
+        {
+          "kind": "file",
+          "path": "src/models.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/previews.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/controls.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/style.css"
+        }
+      ],
+      "tests": [
+        {
+          "kind": "file",
+          "path": "tests/modal.test.ts"
+        }
+      ],
+      "verification": {
+        "runner": "vitest-browser",
+        "scope": "preview",
+        "browserCheck": "half-sheet"
+      }
+    }
+  }
+}

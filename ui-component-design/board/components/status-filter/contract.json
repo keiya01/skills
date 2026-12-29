@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "componentId": "status-filter",
+  "cases": [
+    {
+      "id": "initial",
+      "initial": {
+        "selection": null,
+        "open": false
+      },
+      "actions": [],
+      "expected": {
+        "selection": null,
+        "open": false,
+        "triggerIcon": "filter"
+      },
+      "description": "Initial: show the filter icon without a selection"
+    },
+    {
+      "id": "select-pending",
+      "initial": {
+        "selection": null,
+        "open": false
+      },
+      "actions": [
+        {
+          "type": "open"
+        },
+        {
+          "type": "select",
+          "value": "pending"
+        }
+      ],
+      "expected": {
+        "selection": "pending",
+        "open": false,
+        "triggerIcon": "box"
+      },
+      "description": "Select pending: close the menu and show the box"
+    },
+    {
+      "id": "select-completed",
+      "initial": {
+        "selection": "pending",
+        "open": false
+      },
+      "actions": [
+        {
+          "type": "open"
+        },
+        {
+          "type": "select",
+          "value": "completed"
+        }
+      ],
+      "expected": {
+        "selection": "completed",
+        "open": false,
+        "triggerIcon": "checked-box"
+      },
+      "description": "Select completed: close the menu and show the checked box"
+    },
+    {
+      "id": "close-preserves",
+      "initial": {
+        "selection": "all",
+        "open": true
+      },
+      "actions": [
+        {
+          "type": "close"
+        }
+      ],
+      "expected": {
+        "selection": "all",
+        "open": false,
+        "triggerIcon": "list"
+      },
+      "description": "Close without changing the existing selection"
+    },
+    {
+      "id": "invalid-selection",
+      "initial": {
+        "selection": "pending",
+        "open": true
+      },
+      "actions": [
+        {
+          "type": "select",
+          "value": "unknown"
+        }
+      ],
+      "expected": {
+        "selection": "pending",
+        "open": true,
+        "triggerIcon": "box"
+      },
+      "description": "Ignore an unknown status without changing or closing the filter"
+    }
+  ]
+}

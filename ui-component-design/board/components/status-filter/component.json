@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "status-filter",
+  "name": "Status filter",
+  "group": "Tasks",
+  "feature": "Task example",
+  "description": "Select a task status. Closing the filter does not change the current selection.",
+  "preview": "src/previews.ts",
+  "exportName": "filterPreview",
+  "props": {
+    "selection": {
+      "type": "enum",
+      "default": "none",
+      "options": [
+        "none",
+        "pending",
+        "completed",
+        "all"
+      ]
+    },
+    "open": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "variants": [
+    {
+      "name": "Initial",
+      "props": {}
+    },
+    {
+      "name": "Open",
+      "props": {
+        "open": true
+      }
+    },
+    {
+      "name": "Pending",
+      "props": {
+        "selection": "pending"
+      }
+    },
+    {
+      "name": "Completed",
+      "props": {
+        "selection": "completed"
+      }
+    },
+    {
+      "name": "All",
+      "props": {
+        "selection": "all"
+      }
+    }
+  ],
+  "contract": "contract.json",
+  "implementations": {
+    "web": {
+      "source": [
+        {
+          "kind": "file",
+          "path": "src/models.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/previews.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/controls.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/style.css"
+        }
+      ],
+      "tests": [
+        {
+          "kind": "file",
+          "path": "tests/filter.test.ts"
+        }
+      ],
+      "verification": {
+        "runner": "vitest-browser",
+        "scope": "preview",
+        "browserCheck": "status-filter"
+      }
+    },
+    "ios": {
+      "source": [
+        {
+          "kind": "directory",
+          "path": "examples/swift/Sources/FilterModel",
+          "entry": "FilterModel.swift"
+        },
+        {
+          "kind": "file",
+          "path": "examples/swift/Package.swift"
+        }
+      ],
+      "tests": [
+        {
+          "kind": "directory",
+          "path": "examples/swift/Tests/FilterModelTests"
+        }
+      ],
+      "verification": {
+        "runner": "swift-package",
+        "scope": "model",
+        "package": "examples/swift",
+        "testTarget": "FilterModelTests",
+        "testIds": [
+          "FilterModelTests.portableCases()"
+        ]
+      }
+    }
+  }
+}

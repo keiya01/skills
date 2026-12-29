@@ -12,6 +12,7 @@ Claude Code や Codex などのAIエージェントで使うスキル集です�
 | [explain-implementation](explain-implementation/) | できあがった実装を、機能ごとに理由・コード・テスト・確認してほしい点をまとめた1枚のHTMLで説明する | 「レビューできるように実装を説明して」 |
 | [external-skill-import](external-skill-import/) | 外部のスキルを隔離して検査し、安全に使える考え方だけを自分用のスキルに書き直す | 「このスキルを安全か確かめて取り込んで」 |
 | [product-dev](product-dev/) | あいまいな要望から、仕様の整理、参考探し、試作、実装まで、段階ごとに承認を取りながら進める | 「こんな機能がほしい。仕様から一緒に考えて」 |
+| [ui-component-design](ui-component-design/) | コンポーネントボード、共通の動作テスト、プラットフォーム別の実装索引を作る | 「機能のUIを設計してiOSにも移植したい」 |
 | [commit](commit/) | 差分を確かめて、短く要点の伝わるコミットメッセージを書く | 「コミットして」 |
 
 手順や必要なものなどの詳細は、各フォルダの `SKILL.md` にあります。sokyu には、人向けの [README](sokyu/README.md) もあります。
@@ -63,6 +64,7 @@ ln -s "$PWD/sokyu" ~/.claude/skills/sokyu
 
 - **sokyu**: Node.js 20以上。動画を作るときは ffmpeg
 - **explain-implementation**: Node.js 20以上
+- **ui-component-design**: Node.js 22.12以上（または20.19以上）、ブラウザ検証にChrome/Chromium。移植の例を検証する場合はSwift
 - **external-skill-import**: Python 3 と、検査ツールの [SkillSpector](https://github.com/NVIDIA/SkillSpector)
 
 ## ライセンス

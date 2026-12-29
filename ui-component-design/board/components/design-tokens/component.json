@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "design-tokens",
+  "name": "Design tokens",
+  "group": "Foundations",
+  "description": "Shared color, spacing and motion values",
+  "preview": "src/previews.ts",
+  "exportName": "tokensPreview",
+  "props": {
+    "showLabels": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "variants": [
+    {
+      "name": "Palette",
+      "props": {}
+    }
+  ],
+  "implementations": {
+    "web": {
+      "source": [
+        {
+          "kind": "file",
+          "path": "tokens.json"
+        },
+        {
+          "kind": "file",
+          "path": "src/previews.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/main.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/style.css"
+        }
+      ],
+      "tests": [
+        {
+          "kind": "file",
+          "path": "tests/tokens.test.ts"
+        }
+      ],
+      "verification": {
+        "runner": "vitest-browser",
+        "scope": "preview",
+        "browserCheck": "design-tokens"
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "props-inspector",
+  "name": "Props inspector",
+  "group": "Board internals",
+  "feature": "Board tooling",
+  "description": "Props inspector",
+  "preview": "src/previews.ts",
+  "exportName": "inspectorPreview",
+  "props": {
+    "label": {
+      "type": "string",
+      "default": "Inspect component"
+    }
+  },
+  "variants": [
+    {
+      "name": "Default",
+      "props": {}
+    }
+  ],
+  "contract": "contract.json",
+  "implementations": {
+    "web": {
+      "source": [
+        {
+          "kind": "file",
+          "path": "src/controls.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/previews.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/main.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/geometry.ts"
+        },
+        {
+          "kind": "file",
+          "path": "src/style.css"
+        }
+      ],
+      "tests": [
+        {
+          "kind": "file",
+          "path": "tests/geometry.test.ts"
+        }
+      ],
+      "verification": {
+        "runner": "vitest-browser",
+        "scope": "preview",
+        "browserCheck": "props-inspector"
+      }
+    }
+  }
+}

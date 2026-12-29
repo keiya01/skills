@@ -1,0 +1,22 @@
+{
+  "name": "ui-component-design-board",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "index": "node scripts/registry.mjs",
+    "dev": "npm run index && vite --host 127.0.0.1",
+    "build": "npm run index && vite build",
+    "test": "npm run index && vitest run",
+    "verify": "node scripts/verify.mjs",
+    "test:browser": "npm run build && node scripts/browser-check.mjs",
+    "test:swift": "swift test --package-path examples/swift --scratch-path .swift-build",
+    "board": "node scripts/board.mjs"
+  },
+  "devDependencies": {
+    "fast-check": "4.11.1",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.0",
+    "vitest": "4.0.16"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "componentId": "review-panel",
+  "cases": [
+    {
+      "id": "exact-candidate",
+      "description": "Only the exact reviewed snapshot may become the reference",
+      "initial": {
+        "reference": "existing",
+        "candidate": "hash-1"
+      },
+      "actions": [
+        {
+          "type": "approve",
+          "hash": "hash-2"
+        }
+      ],
+      "expected": {
+        "reference": "existing",
+        "candidate": "hash-1",
+        "result": "rejected"
+      }
+    },
+    {
+      "id": "promote",
+      "description": "An unchanged, explicitly approved candidate becomes the reference",
+      "initial": {
+        "reference": "existing",
+        "candidate": "hash-1"
+      },
+      "actions": [
+        {
+          "type": "approve",
+          "hash": "hash-1"
+        }
+      ],
+      "expected": {
+        "reference": "hash-1",
+        "candidate": null,
+        "result": "approved"
+      }
+    }
+  ]
+}

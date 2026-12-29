@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "componentId": "half-sheet",
+  "cases": [
+    {
+      "id": "expand",
+      "initial": {
+        "open": false,
+        "expanded": false
+      },
+      "actions": [
+        {
+          "type": "open"
+        },
+        {
+          "type": "expand"
+        }
+      ],
+      "expected": {
+        "open": true,
+        "expanded": true
+      }
+    },
+    {
+      "id": "close-reset",
+      "initial": {
+        "open": true,
+        "expanded": true
+      },
+      "actions": [
+        {
+          "type": "close"
+        }
+      ],
+      "expected": {
+        "open": false,
+        "expanded": false
+      }
+    },
+    {
+      "id": "closed-noexpand",
+      "initial": {
+        "open": false,
+        "expanded": false
+      },
+      "actions": [
+        {
+          "type": "expand"
+        }
+      ],
+      "expected": {
+        "open": false,
+        "expanded": false
+      }
+    }
+  ]
+}
