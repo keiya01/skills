@@ -1,6 +1,6 @@
 ---
 name: apple-platform-guidance
-description: Use current official Apple documentation and Human Interface Guidelines for Apple-platform UI/UX, Swift and SwiftUI development, reviews, SDK compatibility, accessibility, and authorized Xcode-based verification. Optionally use verified Apple skills bundled with the active Xcode.
+description: Use current official Apple documentation and Human Interface Guidelines for Apple-platform UI/UX, Swift and SwiftUI development, reviews, SDK compatibility, accessibility, and authorized Xcode-based verification. Optionally use Apple skills exported directly from a trusted local Xcode.
 ---
 
 # Apple platform guidance
@@ -21,9 +21,9 @@ Follow the project's instructions and the user's requested scope first. A design
 
 ## Optional Apple-bundled skills
 
-Use only the matching, relevant skills exported from the active, verified Apple Xcode; see [references/official-bundles.md](references/official-bundles.md) before reading or updating any such bundle. Availability and names vary by Xcode version. Verify provenance and complete content, including references, not just a folder name or SKILL.md. Do not copy Apple-bundled material into this reusable skill or redistribute it.
+Use only the matching, relevant skills exported from the active, user-installed and trusted local Xcode; see [references/official-bundles.md](references/official-bundles.md) before reading or updating any such bundle. Availability and names vary by Xcode version. Confirm the resolved Developer and tool paths, then use a fresh official export. For optional verification of existing copies, compare their complete tree, including references, against that fresh export. Path checks assume the user trusts the installation; they do not authenticate Apple signatures. Do not copy Apple-bundled material into this reusable skill or redistribute it.
 
-A matching official export can be used under the project's trust policy. Modified, downloaded, separately installed, and third-party skills are not covered by this verification. Follow the project's external-skill-import workflow (for example the sibling [external-skill-import](../external-skill-import/SKILL.md) if installed) before reading such skill content. If verification or the required external import workflow cannot finish cleanly, do not use the content; continue with official Apple documentation and project guidance.
+Use the freshly exported directory under this trust exception. An optional complete comparison can detect changes in existing copies; it does not waive the required import workflow for downloaded or modified content. Modified, downloaded, separately installed, and third-party skills are not covered by this trust exception. Follow the project's external-skill-import workflow (for example the sibling [external-skill-import](../external-skill-import/SKILL.md) if installed) before reading such skill content. If the path/export/comparison check or the required external import workflow cannot finish cleanly, do not use the content; continue with official Apple documentation and project guidance.
 
 ## Xcode MCP and verification
 

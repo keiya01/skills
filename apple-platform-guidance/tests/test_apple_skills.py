@@ -1,7 +1,5 @@
-import hashlib
 import os
 from pathlib import Path
-import plistlib
 import subprocess
 import sys
 import tempfile
@@ -24,28 +22,18 @@ def bundle(root, name, reference=b"original"):
 
 
 class FakeXcode:
-    """Synthetic sealed paths and command responses; never used for actual authorization."""
+    """Synthetic selected Xcode paths and command results, not authentication."""
 
     def __init__(self, root):
-        self.app = root / "Xcode.app"
+        self.app = root / "Xcode-beta.app"
         self.developer = self.app / "Contents" / "Developer"
         self.tools = self.developer / "usr" / "bin"
         self.tools.mkdir(parents=True)
-        seals = {}
         for name in ("agent", "mcpbridge", "xcodebuild"):
             tool = self.tools / name
             tool.write_bytes(name.encode())
-            seals["Developer/usr/bin/" + name] = {"hash2": hashlib.sha256(tool.read_bytes()).digest()}
-        signature = self.app / "Contents" / "_CodeSignature"
-        signature.mkdir()
-        with (signature / "CodeResources").open("wb") as stream:
-            plistlib.dump({"files2": seals}, stream)
-        self.gatekeeper = "assessments enabled"
-        self.assessment = f"{self.app}: accepted\nsource=Mac App Store"
-        self.identifier = "com.apple.dt.Xcode"
-        self.anchor = "anchor apple"
+            tool.chmod(0o755)
         self.missing = set()
-        self.untrusted = set()
         self.redirect = {}
         self.calls = []
 
@@ -53,16 +41,6 @@ class FakeXcode:
         self.calls.append((args, env))
         if args[0] == "/usr/bin/xcode-select":
             return result(args, str(self.developer))
-        if args[0] == "/usr/sbin/spctl":
-            return result(args, stderr=self.gatekeeper if args[1] == "--status" else self.assessment)
-        if args[0] == "/usr/bin/codesign":
-            path = Path(args[-1])
-            identifier = self.identifier if path == self.app else "com.apple.dt." + path.name
-            if "--verify" in args:
-                return result(args, code=int(path.name in self.untrusted))
-            if "-r-" in args:
-                return result(args, stderr=f'designated => {self.anchor} and identifier "{identifier}"')
-            return result(args, stderr="Identifier=" + identifier)
         if args[0] == "/usr/bin/xcrun":
             name = args[-1]
             if name in self.missing:
@@ -72,81 +50,70 @@ class FakeXcode:
             return result(args, "Xcode fixture\nBuild version fixture")
         raise AssertionError(f"Unexpected command: {args}")
 
-    def verify(self, **options):
-        return apple_skills.verify_active_xcode(environ={}, run=self.run, **options)
+    def check(self, **options):
+        return apple_skills.check_active_xcode(environ={}, run=self.run, **options)
 
 
-class SignatureTests(unittest.TestCase):
+class LocalXcodeTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.fixture = FakeXcode(Path(self.temp.name).resolve())
 
-    def test_verified_app_and_sealed_agent(self):
-        verified, env = self.fixture.verify(require_agent=True, require_mcp=True)
-        self.assertEqual(verified["gatekeeper"], "Mac App Store")
-        self.assertEqual(verified["tools"]["agent"], str(self.fixture.tools / "agent"))
+    def test_selected_tools_are_checked_without_signature_or_store_assessment(self):
+        local, env = self.fixture.check(require_mcp=True)
+        self.assertEqual(local["trustAssumption"], "trusted local Xcode (user-installed; path checks only)")
+        self.assertEqual(local["tools"], {name: str(self.fixture.tools / name) for name in ("agent", "mcpbridge", "xcodebuild")})
         self.assertEqual(env["DEVELOPER_DIR"], str(self.fixture.developer))
-        self.assertFalse(any(call[0][0] == "/usr/bin/codesign" and call[0][-1].endswith("/agent") for call in self.fixture.calls))
+        self.assertFalse(any("codesign" in args[0] or "spctl" in args[0] for args, _ in self.fixture.calls))
 
     def test_active_override_and_safe_environment(self):
-        verified, env = apple_skills.verify_active_xcode(
+        local, env = apple_skills.check_active_xcode(
             environ={"DEVELOPER_DIR": str(self.fixture.app), "DYLD_INSERT_LIBRARIES": "ignored", "TOOLCHAINS": "other"},
             run=self.fixture.run,
         )
-        self.assertEqual(verified["developerDir"], str(self.fixture.developer))
+        self.assertEqual(local["developerDir"], str(self.fixture.developer))
         self.assertNotIn("DYLD_INSERT_LIBRARIES", env)
         self.assertNotIn("TOOLCHAINS", env)
         self.assertFalse(any(call[0][0] == "/usr/bin/xcode-select" for call in self.fixture.calls))
 
-    def test_untrusted_xcode_stops_before_using_tools(self):
-        self.fixture.untrusted.add("Xcode.app")
-        with self.assertRaises(apple_skills.VerificationError):
-            self.fixture.verify()
-        self.assertFalse(any(call[0][0] == "/usr/bin/xcrun" for call in self.fixture.calls))
+    def test_wrong_selected_directory_stops_before_tool_lookup(self):
+        for selected in ("relative/path", self.fixture.app.parent):
+            with self.subTest(selected=selected), self.assertRaises(apple_skills.VerificationError):
+                apple_skills.check_active_xcode(environ={"DEVELOPER_DIR": str(selected)}, run=self.fixture.run)
+        self.assertEqual(self.fixture.calls, [])
 
-    def test_disabled_or_wrong_gatekeeper_source_fails(self):
-        self.fixture.gatekeeper = "assessments disabled"
-        with self.assertRaises(apple_skills.VerificationError):
-            self.fixture.verify()
-        self.fixture.gatekeeper = "assessments enabled"
-        self.fixture.assessment = f"{self.fixture.app}: accepted\nsource=Notarized Developer ID"
-        with self.assertRaises(apple_skills.VerificationError):
-            self.fixture.verify()
-
-    def test_wrong_identifier_or_requirement_fails(self):
-        self.fixture.identifier = "com.example.Xcode"
-        with self.assertRaises(apple_skills.VerificationError):
-            self.fixture.verify()
-        self.fixture.identifier = "com.apple.dt.Xcode"
-        self.fixture.anchor = "anchor trusted"
-        with self.assertRaises(apple_skills.VerificationError):
-            self.fixture.verify()
-
-    def test_tampered_agent_and_outside_tool_fail(self):
-        (self.fixture.tools / "agent").write_bytes(b"changed")
-        with self.assertRaises(apple_skills.VerificationError):
-            self.fixture.verify(require_agent=True)
-        (self.fixture.tools / "agent").write_bytes(b"agent")
+    def test_outside_and_relative_paths_fail_including_symlink_escape(self):
         outside = self.fixture.app.parent / "agent"
         outside.write_bytes(b"agent")
-        self.fixture.redirect["agent"] = outside
-        with self.assertRaises(apple_skills.VerificationError):
-            self.fixture.verify(require_agent=True)
+        outside.chmod(0o755)
+        alias = self.fixture.tools / "alias"
+        alias.symlink_to(outside)
+        for tool in (outside, Path("agent"), alias):
+            with self.subTest(tool=tool), self.assertRaises(apple_skills.VerificationError):
+                self.fixture.redirect["agent"] = tool
+                self.fixture.check()
 
-    def test_native_bridge_signature_and_availability(self):
-        self.fixture.untrusted.add("mcpbridge")
+    def test_missing_or_non_executable_required_tools_fail(self):
+        for name in ("xcodebuild", "agent"):
+            self.fixture.missing.add(name)
+            with self.subTest(name=name), self.assertRaises(apple_skills.VerificationError):
+                self.fixture.check()
+            self.fixture.missing.remove(name)
+        self.fixture.redirect["agent"] = self.fixture.tools
         with self.assertRaises(apple_skills.VerificationError):
-            self.fixture.verify(require_mcp=True)
-        self.fixture.untrusted.clear()
+            self.fixture.check()
+        self.fixture.redirect.clear()
+        (self.fixture.tools / "agent").chmod(0o644)
+        with self.assertRaises(apple_skills.VerificationError):
+            self.fixture.check()
+
+    def test_mcp_bridge_is_only_required_if_requested(self):
         self.fixture.missing.add("mcpbridge")
         with self.assertRaises(apple_skills.VerificationError):
-            self.fixture.verify(require_mcp=True)
-        verified, _ = self.fixture.verify()
-        self.assertIsNone(verified["tools"]["mcpbridge"])
-        self.fixture.missing.add("agent")
-        with self.assertRaises(apple_skills.VerificationError):
-            self.fixture.verify(require_agent=True)
+            self.fixture.check(require_mcp=True)
+        local, _ = self.fixture.check()
+        self.assertNotIn("mcpbridge", local["tools"])
 
 
 class ExportTests(unittest.TestCase):
@@ -160,10 +127,10 @@ class ExportTests(unittest.TestCase):
         self.output = self.root / "output"
         self.output.mkdir()
         self.names = ["selected"]
-        self.verified = {"tools": {"agent": "/verified/Xcode.app/agent"}}
+        self.local_xcode = {"tools": {"agent": "/trusted/Xcode.app/Contents/Developer/usr/bin/agent"}}
 
     def fake_export(self, args, env):
-        self.assertEqual(args[:4], ["/verified/Xcode.app/agent", "skills", "export", "--output-dir"])
+        self.assertEqual(args[:4], ["/trusted/Xcode.app/Contents/Developer/usr/bin/agent", "skills", "export", "--output-dir"])
         destination = Path(args[4])
         self.assertEqual(list(destination.iterdir()), [])
         self.assertEqual(destination.stat().st_mode & 0o777, 0o700)
@@ -173,8 +140,8 @@ class ExportTests(unittest.TestCase):
 
     def test_fresh_export_matches_full_tree_and_preserves_candidate(self):
         before = apple_skills.tree_manifest(self.original)
-        one = apple_skills.export_selected(self.verified, {}, self.output, self.names, self.candidate, run=self.fake_export)
-        two = apple_skills.export_selected(self.verified, {}, self.output, self.names, self.candidate, run=self.fake_export)
+        one = apple_skills.export_selected(self.local_xcode, {}, self.output, self.names, self.candidate, run=self.fake_export)
+        two = apple_skills.export_selected(self.local_xcode, {}, self.output, self.names, self.candidate, run=self.fake_export)
         self.assertNotEqual(one["exportDirectory"], two["exportDirectory"])
         self.assertEqual(set(one["selected"]), {"selected"})
         self.assertTrue(one["selected"]["selected"]["match"])
@@ -184,7 +151,7 @@ class ExportTests(unittest.TestCase):
     def test_changed_reference_and_extra_file_do_not_match(self):
         (self.original / "references" / "details.md").write_bytes(b"modified")
         (self.original / "extra").touch()
-        summary = apple_skills.export_selected(self.verified, {}, self.output, self.names, self.candidate, run=self.fake_export)
+        summary = apple_skills.export_selected(self.local_xcode, {}, self.output, self.names, self.candidate, run=self.fake_export)
         item = summary["selected"]["selected"]
         self.assertFalse(item["match"])
         self.assertEqual(item["difference"]["changed"], ["references/details.md"])
@@ -194,7 +161,7 @@ class ExportTests(unittest.TestCase):
         (self.original / "SKILL.md").chmod(0o755)
         (self.original / "references" / "details.md").unlink()
         (self.original / "references").rmdir()
-        actual = apple_skills.export_selected(self.verified, {}, self.output, self.names, self.candidate, run=self.fake_export)
+        actual = apple_skills.export_selected(self.local_xcode, {}, self.output, self.names, self.candidate, run=self.fake_export)
         difference = actual["selected"]["selected"]["difference"]
         self.assertEqual(difference["missing"], ["references", "references/details.md"])
         self.assertEqual(difference["changed"], ["SKILL.md"])
@@ -210,10 +177,10 @@ class ExportTests(unittest.TestCase):
 
     def test_invalid_selection_and_missing_bundle_fail(self):
         with self.assertRaises(apple_skills.VerificationError):
-            apple_skills.export_selected(self.verified, {}, self.output, ["../external"], run=self.fake_export)
+            apple_skills.export_selected(self.local_xcode, {}, self.output, ["../external"], run=self.fake_export)
         self.assertEqual(list(self.output.iterdir()), [])
         with self.assertRaises(OSError):
-            apple_skills.export_selected(self.verified, {}, self.output, ["absent"], run=self.fake_export)
+            apple_skills.export_selected(self.local_xcode, {}, self.output, ["absent"], run=self.fake_export)
 
 
 if __name__ == "__main__":
