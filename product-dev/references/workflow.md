@@ -59,3 +59,52 @@ This flow may iterate or run independent preparation in parallel; the final gate
 - A `done` record requires current required approvals, valid evidence for the actual integrated target, and confirmation that the intended change is integrated. If inputs, required criteria, or relevant target behavior change, reopen or add a follow-up issue instead of pretending the old evidence is current.
 
 Use existing local verification tasks and artifacts. A protected verifier, sandbox, approval gate, or signed evidence requires actual enforcement beyond these Markdown instructions; do not imply this process prevents bypass. Bug-risk assessment is only a guide to selecting additional verification, not a source of correctness or a replacement for tests.
+
+## Codex execution
+
+Apply this optional local CLI workflow when the lead is authorized to delegate, including when Claude prepares the spec and Codex implements it. Do not delegate merely because the skill is loaded. A clear spec enables lower effort; it does not eliminate review or verification.
+
+### Model and effort
+
+- Explicit user/project requirements take precedence. For an agreed, narrow implementation brief, prefer `gpt-6.3-astra` at `low`. If no model was explicitly requested and Astra is confirmed unavailable, use `gpt-6.2-sol` at low only when that fallback is authorized. An explicit user-approved fallback also applies when requested Astra is unavailable. Otherwise report the blocker; never silently switch providers/models or bypass usage limits.
+- Existing complexity or unclear behavior may justify `medium` implementation effort; resolve unapproved requirements with the lead/user first. Raise to `high` when difficult state transitions, migrations, elusive bugs or failed bounded attempts need deeper reasoning, not by default. Match independent review effort to the classified implementation difficulty: low reviews low-effort implementation, medium reviews medium, high reviews high. Reclassify upward if previously unknown risks emerge. Independence comes from a fresh reviewer and separate assessment, not a higher effort setting.
+- Avoid nested subagents for an ordinary implementation task. Delegate additional independent work only for a concrete benefit and within authorization. Parallel sessions can reduce waiting time, not necessarily total token use.
+
+### Handoff and resume
+
+The following flags were checked against Codex CLI 0.180.0. Check the installed CLI's `--version` and relevant `--help` before using them; do not assume a flag exists on older versions. For another version, use its documented equivalent or stop if a required constraint cannot be met.
+
+Check the dedicated worktree, clean/expected state and expected base commit before delegation. Use a trusted brief file with issue ID, exact approved spec digest and references, acceptance criteria, allowed scope, non-goals, design revision if applicable, required test commands, expected evidence and stopping conditions. Keep approval and integration decisions with the lead; never authorize merge, publication or installation implicitly. Example for a fresh local implementation session:
+
+```sh
+codex exec --model gpt-6.3-astra --effort low --verbosity low \
+  --no-subagents --sandbox workspace-write -C "$worktree" --json - < "$brief"
+```
+
+Use the project's existing stricter sandbox/approval controls if needed; `workspace-write` is not a promise that every protected path is enforced. Never bypass sandbox, approval, or hook trust to make automation run. Do not add cloud execution or disclose repository contents to a new provider without authorization.
+
+Consume stdout as JSONL with a local run record: capture the thread ID from `thread.started`, completion/error and usage from the emitted events (e.g. `turn.completed`), and actual process exit. Retain a concise outcome and references to the real verifier artifacts. Keep private session IDs and raw logs in local metadata, not public Git records. Schema-constrained agent output is still an agent claim. A finished turn or successful exit is not test evidence.
+
+For a follow-up on the same issue, use the recorded persistent session ID, verify its worktree/permissions and current spec, then provide a small delta brief. Do not use `--last` when tasks overlap. For example, after a specific failure justifies medium effort:
+
+```sh
+(cd "$worktree" && codex exec resume --effort medium --json "$session_id" - < "$followup")
+```
+
+Do not use ephemeral sessions when resume is required. Keep the brief and actual evidence even if sessions are lost. Do not resume an unrelated or ambiguously identified session. When execution fails, distinguish unavailable model/quota, permission, infrastructure and product failures. Retry only a concrete fix within the issue's agreed scope and bounded retry budget; stop on repeated failure, approval/permission blockers, invalid evidence or changed spec requiring approval. Do not increase effort automatically for infrastructure errors.
+
+For an independently scoped review of committed candidate changes, use a fresh reviewer against the intended base branch/ref (validate the base and candidate first). Example when implementation difficulty was medium:
+
+```sh
+(cd "$worktree" && codex exec review --base "$base" \
+  --model gpt-6.3-astra --effort medium --json)
+```
+
+Use `--commit <SHA>` for one commit or `--uncommitted` for the working-tree change instead, according to the actual scope. Do not assume a base-branch review includes uncommitted work. Give the reviewer the agreed spec/AC context and inspect findings; independently verify the actual candidate, including relevant dirty inputs. Keep review read-only in intent and permissions, not just a title; verify the effective review permissions or use the existing isolated review workflow. Findings are not verifier results.
+
+### Goal and Hooks
+
+- For long, already-approved repetitive work, use interactive Codex Goal only when available. State measurable stopping conditions (actual required checks passed and candidate ready for review), retry/time budget, and blockers requiring pause. The goal must not include automatic integration or changing the approved spec. Use `/goal`, `/goal pause`, `/goal resume`, `/goal clear` in supported interactive clients. Do not assume the slash command runs from noninteractive `codex exec`.
+- A trusted Stop Hook may trigger the existing verifier; supported blocking output (e.g. `{"decision":"block","reason":"Verification failed; fix the reported failure."}`) can request a bounded correction. Respect the hook's existing configuration and guard repeat invocations (including `stop_hook_active`). Hook execution failure, timeout, skipped/untrusted hook, or forced termination does not prove verification ran. A hook is not a security boundary; keep verification and its evidence protected separately where required. Never bypass trust or grant extra permissions merely to run a hook. Use the repository's independently executable deterministic checks for final acceptance; do not launch expensive shared device/simulator checks from hooks without the existing resource coordination.
+
+Official references for CLI behavior: [model selection](https://learn.chatgpt.com/docs/model-selection), [CLI reference](https://learn.chatgpt.com/docs/cli/reference), [noninteractive mode](https://learn.chatgpt.com/docs/non-interactive-mode), [changelog](https://learn.chatgpt.com/docs/changelog), [Goals](https://learn.chatgpt.com/docs/use-cases/follow-goals), [Hooks](https://learn.chatgpt.com/docs/hooks), [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents).
