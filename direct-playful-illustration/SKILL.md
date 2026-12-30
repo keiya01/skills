@@ -15,7 +15,7 @@ Respond in the user's language. For a critique, describe visible features and su
 
 ## Direct the image
 
-- Give the subject one clear action. Use silhouette, proportion, gaze, and gesture to express personality. Add one small incident that belongs in this scene.
+- Give the subject one clear action. Use silhouette, proportion, gaze, and gesture to express personality. Add one small incident specific to this scene, and choose gestures and colors anew for each subject.
 - Cluster detail near the action. Leave quiet space along the direction of movement or around the headline. Remove empty speech bubbles, redundant arrows, repeated underlines, and scattered filler. Keep details that tell a story.
 - Unless the brief specifies a medium, try clean white space, crisp contours, and a few solid colors. Avoid full-frame paper fibers, grain, yellow casts, sunset lighting, and diffuse shadows. When texture matters, specify which surfaces carry it.
 - Vary line weight and corner shapes by function. Give the subject a stronger contour and background objects lighter marks. Avoid adding random wobble everywhere. Break headlines at natural phrase boundaries and echo a shape from the illustration in the lettering.
@@ -24,9 +24,3 @@ Respond in the user's language. For a critique, describe visible features and su
 ## Check the result
 
 At thumbnail size, check whether the action and headline read immediately and whether the original charm survives. At full size, inspect spelling, contact with the ground, connected paths, hands holding objects, and unwanted texture in flat fills. Correct visible problems while keeping successful choices fixed. Describe only changes you can verify.
-
-## Transfer the approach
-
-For a driving poster, keep the small orange car and the road that flows from a flat map into a neighborhood. Show motion through a dog's windblown ears. Give the street a local identity with a bathhouse curtain. A sunset-lit paper model may lose the playful mood even if it simplifies the layout.
-
-For a cooking app, a single grain of rice on the cook's cheek can suggest the pleasure of tasting a freshly made rice ball. Choose gestures and colors anew for each subject.
