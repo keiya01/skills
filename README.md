@@ -13,7 +13,7 @@ A collection of skills for AI agents such as Claude Code and Codex. Each folder 
 | [external-skill-import](external-skill-import/) | Inspects a third-party skill in quarantine and rewrites only the safe, useful ideas as your own skill | "Check that this skill is safe, then import it" |
 | [product-dev](product-dev/) | Takes a vague request through spec, reference research, prototype, and implementation, with your approval at each phase | "I want a feature like this. Help me work out the spec" |
 | [ui-component-design](ui-component-design/) | Creates an interactive component board, shared behavior tests and an implementation index across platforms | "Design a feature component and port it to iOS" |
-| [direct-playful-illustration](direct-playful-illustration/) | Creates and reviews playful illustrations while preserving distinctive details and reducing visual clutter | "Keep this poster cute and remove the paper texture" |
+| [direct-playful-illustration](direct-playful-illustration/) | Refines composition, readability, and texture while preserving the charm of an illustration | "Make this illustration clearer without losing its personality" |
 | [commit](commit/) | Checks the diff and writes a short, clear commit message | "Commit this" |
 
 See `SKILL.md` in each folder for the steps and requirements.

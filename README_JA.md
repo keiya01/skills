@@ -13,7 +13,7 @@ Claude Code や Codex などのAIエージェントで使うスキル集です�
 | [external-skill-import](external-skill-import/) | 外部のスキルを隔離して検査し、安全に使える考え方だけを自分用のスキルに書き直す | 「このスキルを安全か確かめて取り込んで」 |
 | [product-dev](product-dev/) | あいまいな要望から、仕様の整理、参考探し、試作、実装まで、段階ごとに承認を取りながら進める | 「こんな機能がほしい。仕様から一緒に考えて」 |
 | [ui-component-design](ui-component-design/) | コンポーネントボード、共通の動作テスト、プラットフォーム別の実装索引を作る | 「機能のUIを設計してiOSにも移植したい」 |
-| [direct-playful-illustration](direct-playful-illustration/) | 広告や挿絵の可愛さを残し、質感や装飾を調整してAIっぽさを抑える | 「このポスターの可愛さを残して紙っぽさを消して」 |
+| [direct-playful-illustration](direct-playful-illustration/) | イラストの親しみやすさを保ちながら、構図・視認性・質感を整える | 「イラストの個性を残しながらすっきり見せたい」 |
 | [commit](commit/) | 差分を確かめて、短く要点の伝わるコミットメッセージを書く | 「コミットして」 |
 
 手順や必要なものなどの詳細は、各フォルダの `SKILL.md` にあります。sokyu には、人向けの [README](sokyu/README.md) もあります。
